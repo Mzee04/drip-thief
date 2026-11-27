@@ -8,5 +8,5 @@
     "rootDir": "src",
     "outDir": ".test-build"
   },
-  "include": ["src/avatar/catalog.ts", "src/avatar/outfit.ts"]
+  "include": ["src/avatar/catalog.ts", "src/avatar/outfit.ts", "src/game/**/*.ts"]
 }

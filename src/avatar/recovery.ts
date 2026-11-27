@@ -1,29 +1,19 @@
-import { AvatarBase, AvatarShape, PlayerIdentityData, engine, type Entity } from '@dcl/sdk/ecs'
+import { AvatarBase, AvatarShape, PlayerIdentityData, engine } from '@dcl/sdk/ecs'
 import { onLeaveScene } from '@dcl/sdk/players'
 import { getRealm } from '~system/Runtime'
 import { PROOF } from '../config'
-import { bossWearables, createOutfit } from './outfit'
+import type { createBossWardrobe } from '../boss/stylist'
+import { createOutfit } from './outfit'
 
-export function createLocalOutfit(boss: Entity) {
+export function createLocalOutfit(boss: ReturnType<typeof createBossWardrobe>) {
   const player = engine.PlayerEntity
-  const baseBody = AvatarShape.get(boss).bodyShape
-  const baseLook = bossWearables([])
   return createOutfit({
+    ...boss,
     writePlayer(appearance, wearables) {
       AvatarShape.createOrReplace(player, { id: '', emotes: [], ...appearance, wearables })
     },
     clearPlayer() {
       AvatarShape.deleteFrom(player)
-    },
-    writeBoss(appearance, wearables) {
-      const shape = AvatarShape.getMutable(boss)
-      shape.bodyShape = appearance.bodyShape
-      shape.wearables = wearables
-    },
-    resetBoss() {
-      const shape = AvatarShape.getMutable(boss)
-      shape.bodyShape = baseBody
-      shape.wearables = baseLook
     },
   })
 }

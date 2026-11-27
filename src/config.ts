@@ -32,3 +32,13 @@ export const CATEGORY_ORDER = [
 ] as const
 
 export const DEBUG = false
+
+export const GAME = {
+  tagsPerPhase: 4,
+  phases: 3,
+  scorePerTag: 100,
+  scorePerRecovery: 25,
+  scorePerSecondRemaining: 2,
+  rankSSeconds: 150,
+  rankASeconds: 210,
+}

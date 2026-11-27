@@ -1,6 +1,7 @@
 import { Color4 } from '@dcl/sdk/math'
 import ReactEcs, { Button, Label, ReactEcsRenderer, UiEntity } from '@dcl/sdk/react-ecs'
-import { PROOF } from './config'
+import { PROOF } from '../config'
+import { CLIENT_REQUIRED } from './tutorial'
 
 export type OutfitRow = { urn: string; visible?: boolean; state: string }
 type ProofPanel = {
@@ -42,7 +43,7 @@ export function setupUi(panel: ProofPanel, actions: { start(): void; returnItem(
       >
         {line('DRIP THIEF · Outfit swap proof', 30, 23, ACCENT)}
         {line('V Third person    E Transfer one item', 27, 17)}
-        {line('Requires Decentraland desktop 0.199.0 or later.', 25, 15)}
+        {line(CLIENT_REQUIRED, 25, 15)}
         {line(panel.status, 38, 16, ACCENT)}
         <UiEntity uiTransform={{ height: 42, flexDirection: 'row' }}>
           {panel.canStart && <Button value={panel.button} onMouseDown={actions.start} uiTransform={{ width: 160, height: 38 }} />}
