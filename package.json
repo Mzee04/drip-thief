@@ -1,7 +1,8 @@
 {
-  "name": "drip-thief-outfit-proof",
+  "name": "drip-thief",
   "version": "1.0.0",
-  "description": "Hour-1 desktop test for the DRIP THIEF wearable swap.",
+  "description": "A Decentraland SDK7 final boss fight where your outfit is your health bar.",
+  "license": "MIT",
   "scripts": {
     "start": "sdk-commands start",
     "deploy": "sdk-commands deploy",

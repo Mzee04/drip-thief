@@ -8,6 +8,8 @@ tsconfig.json
 tslint.json
 node_modules
 dclcontext/
+agent/
+skills-lock.json
 *.ts
 *.tsx
 .vscode

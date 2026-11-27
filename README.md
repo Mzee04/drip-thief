@@ -1,16 +1,34 @@
-# DRIP THIEF outfit swap proof
+# DRIP THIEF
 
-This local SDK7 scene checks whether THE STYLIST can take wearables off the player's real avatar and show them on a 3× NPC. Requires the latest Decentraland desktop app (0.199.0 or later).
+**Bring your drip. Leave with it.** THE STYLIST steals pieces of your real Decentraland outfit. Grab the price tags to win them back. Built with SDK7 for GAME OVER 2026. AI-assisted and MIT licensed.
 
-From this folder, run `npm ci`, `npm run build`, and `npm run start`. Use an avatar with at least four visible stealable items. The panel shows the profile URNs, visibility flags, and items taken during the test.
+Requires the latest Decentraland desktop app, version 0.199.0 or later. The first test build runs the outfit swap proof. [Play in rgl32.dcl.eth](https://decentraland.org/jump?realm=rgl32.dcl.eth)
 
-- **V** switches to third person if needed.
-- **E** transfers one item. Press it four times, checking both avatars after each press.
-- **F** removes the override and resets THE STYLIST.
-- **1** applies only the three base face wearables. Check that the player stays in base underwear, then press **F** again.
+## Local preview
 
-The brief requires each item to leave the player in about one second without a bare frame and appear on THE STYLIST at 3× scale. The body shape and skin colour must stay consistent, and F must bring back the full profile outfit.
+With Node.js 20 or later, run these commands from the project root.
 
-## Preview result
+```sh
+npm ci
+npm run build
+npm run start
+```
 
-Passed on Decentraland Explorer v0.200.0-alpha with SDK 7.35.0 on 27 November 2026. The jacket, sneakers, joggers, and ear piercing each moved to THE STYLIST. All four transfers were visible in screenshots returned within 0.6 seconds of the key press. No bare flicker was observed in the sampled frames. The face-only state persisted with the player's body shape and skin colour intact, and F restored the full profile outfit after both sequences.
+## Outfit swap proof
+
+Use an avatar with at least four visible stealable items. The panel shows the profile URNs, visibility flags and the items transferred.
+
+- **V** switches to third person if needed. **WASD** moves the player.
+- Press **E** four times, checking that each item leaves the player and appears on THE STYLIST at 3× scale in about a second, without bare flicker.
+- Press **F** to restore the full original outfit and reset THE STYLIST.
+- Press **1** to apply the three base face wearables. Check that the player stays in base underwear and that their body shape and skin colour stay consistent. Press **F** again to restore the outfit.
+
+The proof passed in local preview on Decentraland Explorer v0.200.0-alpha with SDK 7.35.0. The jacket, sneakers, joggers and ear piercing all transferred within 0.6 seconds in the captured checks. No bare flicker was observed in the sampled frames.
+
+## First World test
+
+Run this command from the project root and sign in the browser with the wallet authorized for the World. Once upload completes, open `rgl32.dcl.eth` in the desktop app and repeat the proof.
+
+```sh
+npm run deploy -- --target-content https://worlds-content-server.decentraland.org
+```

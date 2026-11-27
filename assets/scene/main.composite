@@ -282,9 +282,9 @@
       "data": {
         "0": {
           "json": {
-            "name": "DRIP THIEF — Outfit Swap Proof",
-            "description": "Hour-1 desktop preview for the player-to-NPC wearable swap.",
-            "thumbnail": "images/scene-thumbnail.png",
+            "name": "DRIP THIEF: The Final Boss",
+            "description": "The Stylist steals your real outfit. Win it back.",
+            "thumbnail": "images/thumbnail.png",
             "categories": [],
             "author": "",
             "email": "",
@@ -347,7 +347,7 @@
                 "cameraTarget": {
                   "x": 16,
                   "y": 2,
-                  "z": 10
+                  "z": 24
                 }
               }
             ]

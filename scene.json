@@ -2,9 +2,9 @@
   "ecs7": true,
   "runtimeVersion": "7",
   "display": {
-    "title": "DRIP THIEF — Outfit Swap Proof",
-    "description": "Hour-1 desktop preview for the player-to-NPC wearable swap.",
-    "navmapThumbnail": "images/scene-thumbnail.png",
+    "title": "DRIP THIEF: The Final Boss",
+    "description": "The Stylist steals your real outfit. Win it back.",
+    "navmapThumbnail": "images/thumbnail.png",
     "favicon": "favicon_asset"
   },
   "owner": "",
@@ -37,10 +37,13 @@
       "cameraTarget": {
         "x": 16,
         "y": 2,
-        "z": 10
+        "z": 24
       }
     }
   ],
+  "worldConfiguration": {
+    "name": "rgl32.dcl.eth"
+  },
   "featureToggles": {
     "voiceChat": "enabled",
     "portableExperiences": "enabled"
