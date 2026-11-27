@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [],
+    "rootDir": "src",
+    "outDir": ".test-build"
+  },
+  "include": ["src/avatar/catalog.ts", "src/avatar/outfit.ts"]
+}

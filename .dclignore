@@ -5,6 +5,8 @@ yarn-lock.json
 build.json
 export
 tsconfig.json
+tsconfig.test.json
+tests/
 tslint.json
 node_modules
 dclcontext/

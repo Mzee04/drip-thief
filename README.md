@@ -16,14 +16,13 @@ npm run start
 
 ## Outfit swap proof
 
-Use an avatar with at least four visible stealable items. The panel shows the profile URNs, visibility flags and the items transferred.
+The first deployed proof is available at commit `14319b2`. The current local outfit test begins after selecting **START TEST**. Press **E** to transfer one eligible item, **RECOVER LAST** to return the most recent one, or **END TEST** to restore the full profile. **V** switches camera mode. Players with no verified visible items can try practice slots without changing their appearance.
 
-- **V** switches to third person if needed. **WASD** moves the player.
-- Press **E** four times, checking that each item leaves the player and appears on THE STYLIST at 3× scale in about a second, without bare flicker.
-- Press **F** to restore the full original outfit and reset THE STYLIST.
-- Press **1** to apply the three base face wearables. Check that the player stays in base underwear and that their body shape and skin colour stay consistent. Press **F** again to restore the outfit.
+Outfit changes apply only inside the scene on the local player. The catalog request uses SDK7's native three-second timeout. Unverified categories and items with missing visibility are ineligible. Explorer reports the platform to the scene, so the UI displays the minimum required desktop version.
 
 The proof passed in local preview on Decentraland Explorer v0.200.0-alpha with SDK 7.35.0. The jacket, sneakers, joggers and ear piercing all transferred within 0.6 seconds in the captured checks. No bare flicker was observed in the sampled frames.
+
+The same four transfers and full restore passed on `rgl32.dcl.eth`. In that first deployed build, THE STYLIST's starter `brown_pants` did not render. The replacement `trash_jean` is catalog-verified for both base body shapes. In local Explorer preview, the starter jeans rendered, the stolen grey joggers replaced them, and recovering the joggers restored the jeans.
 
 ## First World test
 

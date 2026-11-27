@@ -1,9 +1,11 @@
 import { Color4 } from '@dcl/sdk/math'
-import ReactEcs, { Label, ReactEcsRenderer, UiEntity } from '@dcl/sdk/react-ecs'
+import ReactEcs, { Button, Label, ReactEcsRenderer, UiEntity } from '@dcl/sdk/react-ecs'
 import { PROOF } from './config'
 
 export type OutfitRow = { urn: string; visible?: boolean; state: string }
-type ProofPanel = { status: string; action: string; rows: OutfitRow[] }
+type ProofPanel = {
+  status: string; action: string; rows: OutfitRow[]; button: string; canStart: boolean; showDebug: boolean
+}
 
 const PANEL_WIDTH = 570
 const PANEL_PADDING = 14
@@ -23,7 +25,7 @@ function line(value: string, height: number, fontSize: number, color = INK) {
   />
 }
 
-export function setupUi(panel: ProofPanel) {
+export function setupUi(panel: ProofPanel, actions: { start(): void; returnItem(): void }) {
   ReactEcsRenderer.setUiRenderer(() => (
     <UiEntity uiTransform={{ width: '100%', height: '100%' }}>
       <UiEntity
@@ -31,7 +33,7 @@ export function setupUi(panel: ProofPanel) {
           positionType: 'absolute',
           position: { left: 64, top: 180 },
           width: PANEL_WIDTH,
-          height: PANEL_PADDING * 2 + 108 + panel.rows.length * 40 + (panel.action ? 46 : 0),
+          height: PANEL_PADDING * 2 + 195 + (panel.showDebug ? panel.rows.length * 40 : 0) + (panel.action ? 46 : 0),
           padding: PANEL_PADDING,
           flexDirection: 'column',
           alignItems: 'flex-start',
@@ -39,11 +41,15 @@ export function setupUi(panel: ProofPanel) {
         uiBackground={{ color: PANEL }}
       >
         {line('DRIP THIEF · Outfit swap proof', 30, 23, ACCENT)}
-        {line('V Third person    E Steal    F Restore    1 Face only', 27, 17)}
-        {line('Requires the latest Decentraland desktop app', 25, 15)}
-        {line(panel.status, 26, 16, ACCENT)}
+        {line('V Third person    E Transfer one item', 27, 17)}
+        {line('Requires Decentraland desktop 0.199.0 or later.', 25, 15)}
+        {line(panel.status, 38, 16, ACCENT)}
+        <UiEntity uiTransform={{ height: 42, flexDirection: 'row' }}>
+          {panel.canStart && <Button value={panel.button} onMouseDown={actions.start} uiTransform={{ width: 160, height: 38 }} />}
+          {panel.button === 'END TEST' && <Button value="RECOVER LAST" onMouseDown={actions.returnItem} uiTransform={{ width: 180, height: 38, margin: { left: 10 } }} />}
+        </UiEntity>
         {panel.action && line(panel.action, 46, 16, ACCENT)}
-        {panel.rows.map(({ urn, visible, state }) => (
+        {panel.showDebug && panel.rows.map(({ urn, visible, state }) => (
           <UiEntity key={urn} uiTransform={{ width: CONTENT_WIDTH, height: 40, flexShrink: 0 }}>
             {line(`visible=${String(visible)}  ${state}\n${urn}`, 40, 13)}
           </UiEntity>

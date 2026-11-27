@@ -563,6 +563,24 @@
       }
     },
     {
+      "name": "core-schema::Tags",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "serializationType": "utf8-string" },
+            "serializationType": "array"
+          }
+        },
+        "serializationType": "map"
+      },
+      "data": {
+        "0": { "json": { "tags": ["drip-thief-stylist"] } },
+        "513": { "json": { "tags": ["drip-thief-stylist"] } }
+      }
+    },
+    {
       "name": "core::AvatarShape",
       "data": {
         "513": {
@@ -575,7 +593,7 @@
               "urn:decentraland:off-chain:base-avatars:eyebrows_00",
               "urn:decentraland:off-chain:base-avatars:mouth_00",
               "urn:decentraland:off-chain:base-avatars:blue_tshirt",
-              "urn:decentraland:off-chain:base-avatars:brown_pants",
+              "urn:decentraland:off-chain:base-avatars:trash_jean",
               "urn:decentraland:off-chain:base-avatars:classic_shoes"
             ],
             "emotes": []

@@ -1,181 +1,147 @@
-import {
-  AvatarBase,
-  AvatarEquippedData,
-  AvatarShape,
-  engine,
-  InputAction,
-  inputSystem,
-  PointerEventType,
-  Transform,
-} from '@dcl/sdk/ecs'
-import { BOSS, CATEGORY_ORDER, FACE, PROOF, PROTECTED_CATEGORIES, PROTECTED_URN } from './config'
+import { engine, InputAction, inputSystem, PointerEventType } from '@dcl/sdk/ecs'
+import { getExplorerInformation, getRealm } from '~system/Runtime'
+import { createCatalog } from './avatar/catalog'
+import { readLocalProfile } from './avatar/profile'
+import { createLocalOutfit, watchLocalRecovery } from './avatar/recovery'
+import { BOSS, DEBUG, PROOF } from './config'
 import { type OutfitRow, setupUi } from './ui'
 
-type CatalogEntry = { pointers: string[]; metadata?: { data?: { category?: string } } }
-type AvatarProfile = NonNullable<ReturnType<typeof AvatarBase.getOrNull>>
-
-async function fetchCategories(urns: string[]) {
-  const response = await fetch(PROOF.categoryEndpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pointers: urns }),
-  })
-  if (!response.ok) throw new Error(`Content server returned ${response.status}`)
-
-  const entries = (await response.json()) as CatalogEntry[]
-  const categories = new Map<string, string>()
-  for (const entry of entries) {
-    const category = entry.metadata?.data?.category
-    if (!category) continue
-    for (const pointer of entry.pointers) categories.set(pointer.toLowerCase(), category)
-  }
-  return categories
-}
-
-function categoryPriority(category: string | undefined) {
-  const index = CATEGORY_ORDER.findIndex((group) => category && group.includes(category))
-  return index === -1 ? CATEGORY_ORDER.length : index
-}
+const CLIENT_REQUIRED = 'Requires Decentraland desktop 0.199.0 or later.'
 
 export function main() {
-  const bossEntity = engine.getEntityOrNullByName(BOSS.entityName)
-  if (bossEntity === null) throw new Error('Proof scene is missing THE STYLIST')
-  const boss = bossEntity
+  const boss = engine.getEntitiesByTag(BOSS.tag)[Symbol.iterator]().next().value
+  if (boss === undefined) throw new Error('Proof scene is missing the Stylist tag')
 
-  const player = engine.PlayerEntity
-  let elapsed = 0
-  let visibilityStartedAt: number | undefined
-  let categoriesStartedAt: number | undefined
-  let categories: Map<string, string> | undefined
-  let categoryRequestFinished = false
-  let currentOutfit: string[] = []
-  let stealableItems: string[] = []
-  let stolenItems: string[] = []
-  let stripped = false
-  let overridden = false
-  let originalOutfit: string[] = []
-  let profile: AvatarProfile | undefined
-
+  const outfit = createLocalOutfit(boss)
+  const getCatalog = createCatalog(fetch)
+  let seconds = 0
+  let loadStarted: number | undefined
+  let matchStarted = 0
+  let localId: string | undefined
+  let restoring = false
+  let compatible = false
   const ui = {
-    status: 'Waiting for avatar profile…',
+    status: 'Confirm to test your outfit. Changes are temporary and scene-only.',
     action: '',
     rows: [] as OutfitRow[],
-  }
-  setupUi(ui)
-
-  function writePlayerOutfit(base: AvatarProfile) {
-    AvatarShape.createOrReplace(player, {
-      id: '',
-      emotes: [],
-      wearables: currentOutfit.length ? currentOutfit : FACE,
-      bodyShape: base.bodyShapeUrn,
-      skinColor: base.skinColor,
-      hairColor: base.hairColor,
-      eyeColor: base.eyesColor,
-    })
-    overridden = true
+    button: 'START TEST',
+    canStart: false,
+    showDebug: false,
   }
 
-  function writeBossOutfit(bodyShape: string) {
-    AvatarShape.createOrReplace(boss, {
-      id: BOSS.id,
-      name: BOSS.name,
-      bodyShape,
-      wearables: [...BOSS.baseLook, ...stolenItems],
-      emotes: [],
-    })
-  }
-
-  function report(action: string) {
-    ui.action = action
-    for (const row of ui.rows) {
-      row.state = stolenItems.includes(row.urn) ? 'STOLEN' : stripped ? 'STRIPPED' : ''
+  function restore(message: string) {
+    localId = undefined
+    loadStarted = undefined
+    restoring = true
+    ui.status = message
+    ui.action = ''
+    ui.rows = []
+    try {
+      outfit.restoreOutfit()
+      restoring = false
+      ui.button = 'START TEST'
+    } catch (error) {
+      console.error('[DRIP THIEF] Restore will retry:', error)
     }
-    console.log(`[DRIP THIEF proof] ${action}`)
   }
+
+  function updateRows() {
+    const match = outfit.match
+    ui.rows = match?.snapshot.wearables.map(({ urn, visible }) => ({
+      urn, visible, state: match.stolen.some(({ id }) => id === urn.toLowerCase()) ? 'STOLEN' : '',
+    })) ?? []
+  }
+
+  setupUi(ui, {
+    start() {
+      if (!ui.canStart || !compatible || restoring) return
+      if (outfit.match) {
+        restore('Outfit restored. Start another test when ready.')
+        return
+      }
+      loadStarted = seconds
+      ui.canStart = false
+      ui.status = 'Reading your current outfit…'
+    },
+    returnItem() {
+      const stolen = outfit.match?.stolen
+      const item = stolen?.[stolen.length - 1]
+      if (!item) return
+      try {
+        if (outfit.returnItem(item.id)) ui.action = 'Recovered ' + item.name
+        updateRows()
+      } catch (error) {
+        console.error('[DRIP THIEF] Recovery:', error)
+        restore('Wearable recovery stopped. Clearing your outfit override.')
+      }
+    },
+  })
+
+  watchLocalRecovery(() => localId, () => restore('Test ended. Outfit restored.'))
+  void getExplorerInformation({}).then(({ platform, agent }) => {
+    compatible = platform === 'desktop' && agent === 'unity-explorer'
+    if (!compatible) restore(CLIENT_REQUIRED)
+  }).catch(() => { ui.status = CLIENT_REQUIRED })
+  if (DEBUG) void getRealm({}).then(({ realmInfo }) => {
+    ui.showDebug = realmInfo?.isPreview === true
+  }).catch(() => {})
 
   engine.addSystem((dt) => {
-    elapsed += dt
-    if (!profile) {
-      if (!Transform.has(player)) return
-      const base = AvatarBase.getOrNull(player)
-      const equipped = AvatarEquippedData.getOrNull(player)
-      if (!base?.bodyShapeUrn || !equipped) return
-
-      visibilityStartedAt ??= elapsed
-      const urns = [...new Set(equipped.wearableUrns)]
-      const flags = new Map(equipped.wearables.map(({ urn, visible }) => [urn, visible]))
-      ui.rows = urns.map((urn) => ({ urn, visible: flags.get(urn), state: '' }))
-
-      if (urns.length && categoriesStartedAt === undefined) {
-        categoriesStartedAt = elapsed
-        const deadline = categoriesStartedAt + PROOF.categoryWaitSeconds
-        void fetchCategories(urns)
-          .then((result) => {
-            if (elapsed <= deadline) categories = result
-          })
-          .catch(() => { console.log('[DRIP THIEF proof] Catalog unavailable. Using profile order.') })
-          .finally(() => { categoryRequestFinished = true })
+    seconds += dt
+    try {
+      if (restoring) {
+        outfit.restoreOutfit()
+        restoring = false
+        ui.button = 'START TEST'
       }
-
-      const visibilityPending = urns.length === 0 || ui.rows.some(({ visible }) => visible === undefined)
-      const visibilityTimedOut = elapsed - visibilityStartedAt >= PROOF.visibilityWaitSeconds
-      const categoriesPending = !categoryRequestFinished && categoriesStartedAt !== undefined
-        && elapsed - categoriesStartedAt < PROOF.categoryWaitSeconds
-      if ((visibilityPending && !visibilityTimedOut) || categoriesPending) {
-        ui.status = 'Reading wearable visibility and categories…'
+      if (!compatible) return
+      if (loadStarted !== undefined) {
+        const candidate = readLocalProfile()
+        const waited = seconds - loadStarted
+        if (!candidate) {
+          if (waited >= PROOF.visibilityWaitSeconds) restore('Profile unavailable. Wait a moment and try again.')
+          return
+        }
+        localId = candidate.playerId
+        if (waited < PROOF.visibilityWaitSeconds && candidate.wearables.some(({ visible }) => visible === undefined)) return
+        loadStarted = undefined
+        void outfit.start(candidate, getCatalog).then((match) => {
+          if (!match) return
+          matchStarted = seconds
+          ui.button = 'END TEST'
+          ui.status = match.practice
+            ? 'Practice mode. Your actual outfit stays on.'
+            : match.items.length + ' visible items can be stolen. E to test a transfer.'
+          updateRows()
+        }).catch((error) => {
+          console.error('[DRIP THIEF] Outfit start:', error)
+          restore('Outfit test could not start. Try again.')
+        })
         return
       }
-
-      const visibilityFallback = visibilityPending && visibilityTimedOut
-      const candidates = ui.rows.flatMap(({ urn, visible }) => {
-        const category = categories?.get(urn.toLowerCase())
-        if (visible !== true && !visibilityFallback) return []
-        if (category ? PROTECTED_CATEGORIES.has(category) : PROTECTED_URN.test(urn)) return []
-        return [{ urn, category }]
-      })
-      candidates.sort((a, b) => categoryPriority(a.category) - categoryPriority(b.category))
-      stealableItems = candidates.slice(0, PROOF.maxStolenItems).map(({ urn }) => urn)
-
-      profile = base
-      originalOutfit = urns
-      currentOutfit = [...originalOutfit]
-      writeBossOutfit(profile.bodyShapeUrn)
-      const visibilityNote = visibilityFallback ? ' · Visibility fallback active' : ''
-      ui.status = `${stealableItems.length} stealable items${visibilityNote}`
-      if (stealableItems.length < PROOF.swapsToCheck) {
-        ui.action = `Equip at least ${PROOF.swapsToCheck} stealable items and reload for the full test.`
-      }
-      console.log(`[DRIP THIEF proof] Ready. ${profile.bodyShapeUrn}. ${ui.status}`)
-    }
-
-    if (inputSystem.isTriggered(InputAction.IA_SECONDARY, PointerEventType.PET_DOWN)) {
-      if (overridden) AvatarShape.deleteFrom(player)
-      if (stolenItems.length) {
-        stolenItems = []
-        writeBossOutfit(profile.bodyShapeUrn)
-      }
-      currentOutfit = [...originalOutfit]
-      overridden = false
-      stripped = false
-      report('Restored profile outfit and reset THE STYLIST.')
-    } else if (inputSystem.isTriggered(InputAction.IA_ACTION_3, PointerEventType.PET_DOWN)) {
-      if (stripped) return
-      currentOutfit = [...FACE]
-      writePlayerOutfit(profile)
-      stripped = true
-      report('Face set only. The outfit override is still active.')
-    } else if (inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN)) {
-      const urn = stealableItems.find((item) => currentOutfit.includes(item))
-      if (!urn || stripped) {
-        report('No stealable items remain. Press F to reset.')
+      const match = outfit.match
+      ui.canStart = Boolean(match || (!localId && readLocalProfile()))
+      if (!match) return
+      if (seconds - matchStarted >= PROOF.matchSeconds) {
+        restore('Time expired. Your original outfit has been restored.')
         return
       }
-      currentOutfit = currentOutfit.filter((item) => item !== urn)
-      stolenItems.push(urn)
-      writePlayerOutfit(profile)
-      writeBossOutfit(profile.bodyShapeUrn)
-      report(`Stolen ${stolenItems.length} · ${urn}`)
+      if (ui.showDebug && inputSystem.isTriggered(InputAction.IA_SECONDARY, PointerEventType.PET_DOWN)) {
+        restore('Debug reset. Outfit restored.')
+        return
+      }
+      if (inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN)) {
+        const item = outfit.steal(seconds)
+        if (!item) return
+        ui.action = 'Stolen: ' + item.name
+        updateRows()
+        if (outfit.match?.items.length === outfit.match?.stolen.length) {
+          restore('Test ended. Your original outfit has been restored.')
+        }
+      }
+    } catch (error) {
+      console.error('[DRIP THIEF] Outfit test:', error)
+      restore('Outfit test stopped. Clearing your outfit override.')
     }
   })
 }
