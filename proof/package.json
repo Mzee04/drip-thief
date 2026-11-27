@@ -1,0 +1,26 @@
+{
+  "name": "drip-thief-outfit-proof",
+  "version": "1.0.0",
+  "description": "Hour-1 desktop test for the DRIP THIEF wearable swap.",
+  "scripts": {
+    "start": "sdk-commands start",
+    "deploy": "sdk-commands deploy",
+    "build": "sdk-commands build",
+    "upgrade-sdk": "npm install --save-dev @dcl/sdk@latest",
+    "upgrade-sdk:next": "npm install --save-dev @dcl/sdk@next"
+  },
+  "devDependencies": {
+    "@dcl/js-runtime": "7.35.0",
+    "@dcl/sdk": "7.35.0"
+  },
+  "engines": {
+    "node": ">=20",
+    "npm": ">=6.0.0"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 120,
+    "trailingComma": "none"
+  }
+}
