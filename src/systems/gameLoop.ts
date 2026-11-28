@@ -1,164 +1,311 @@
-import { engine, pointerEventsSystem } from '@dcl/sdk/ecs'
+import { AvatarShape, EngineInfo, engine, pointerEventsSystem } from '@dcl/sdk/ecs'
 import { getExplorerInformation, getRealm } from '~system/Runtime'
 import { createCatalog } from '../avatar/catalog'
 import { readLocalProfile } from '../avatar/profile'
 import { createLocalOutfit, watchLocalRecovery } from '../avatar/recovery'
-import { createBossWardrobe, findStylist } from '../boss/stylist'
-import { ARENA, DEBUG, PROOF } from '../config'
-import { outfitIsEmpty } from '../game/health'
-import { scoreMatch } from '../game/scoring'
+import { closestRack } from '../boss/abilities'
+import { attackText, createAttackView, createCues } from '../boss/attacks'
+import { createBossWardrobe, createStylistMotion, findStylist } from '../boss/stylist'
+import { createPriceTags, type PriceTag } from '../collectibles/priceTags'
+import { ARENA, BATTLE, DEBUG, FACE, GAME, PALETTE, PROOF } from '../config'
+import { createCombat, type Attack } from '../game/combat'
+import { getPhase, outfitIsEmpty, TOTAL_TAGS } from '../game/health'
+import { scoreMatch, type Result } from '../game/scoring'
 import { createGameState, type Outcome } from '../game/state'
-import { type OutfitRow, setupUi } from '../ui/debug'
-import { CLIENT_REQUIRED, SCENE_ONLY } from '../ui/tutorial'
+import { setupGameHud, type GameHud } from '../ui/hud'
+import { CLIENT_REQUIRED } from '../ui/tutorial'
+import { createFightCamera } from './camera'
+import { mix } from './collisions'
 import { KEY_MAP, pressed } from './input'
+import { createMovement, moveLocalPlayer, playerPosition } from './movement'
 
 export function setupGameLoop() {
   const state = createGameState()
-  const outfit = createLocalOutfit(createBossWardrobe(findStylist()))
+  const boss = findStylist()
+  const wardrobe = createBossWardrobe(boss)
+  const stylist = createStylistMotion(boss)
+  const outfit = createLocalOutfit(wardrobe)
   const getCatalog = createCatalog(fetch)
-  let seconds = 0
-  let loadStarted: number | undefined
-  let matchStarted = 0
+  const movement = createMovement()
+  const camera = createFightCamera()
+  const cues = createCues()
+  const attackView = createAttackView()
+  const priceTags = createPriceTags(grabTag)
+  const seen = new Set<Attack>()
+  let now = 0
+  let loadedAt: number | undefined
+  let fightAt = 0
+  let countdownUntil: number | undefined
+  let countdownLabel: number | undefined
+  let bannerUntil = 0
+  let introPlayed = false
+  let announced = false
   let localId: string | undefined
   let compatible = false
   let debugEnabled = false
-  const ui = {
-    status: SCENE_ONLY,
-    action: '',
-    rows: [] as OutfitRow[],
-    button: 'START TEST',
-    canStart: false,
-    showDebug: false,
+  let showDebug = false
+  let recovered = 0
+  let pendingResult: Result | undefined
+
+  const view: GameHud = {
+    mode: state.current, canStart: false, reduced: false, practice: false,
+    seconds: PROOF.matchSeconds, phase: 1, hp: TOTAL_TAGS,
+    items: [], stolen: [], tags: 0, status: 'Waiting for your avatar…', debug: [],
   }
 
-  function restore(message: string) {
+  function announce(title: string, hint: string, color: string, duration: number) {
+    view.banner = { title, hint, color }
+    bannerUntil = now + duration
+  }
+
+  const combat = createCombat({
+    warning(plan) {
+      const copy = attackText[plan.kind]
+      const first = !seen.has(plan.kind)
+      seen.add(plan.kind)
+      const title = first ? 'ATTACK ' + copy.order + '/3 ' + copy.title : copy.title
+      announce(title, copy.hint, copy.color, first ? BATTLE.firstUseCardSeconds : BATTLE.warningSeconds)
+      cues.play(plan.kind)
+      if (plan.kind === 'charge') stylist.emote('handsair')
+      attackView.frame(plan, 'warning', 0, view.reduced)
+    },
+    active(plan) {
+      if (plan.kind === 'charge') stylist.move(plan.endpoint, now, BATTLE.activeSeconds)
+    },
+    hit(plan) {
+      if (plan.kind === 'photo') {
+        movement.freeze(now + BATTLE.freezeSeconds)
+        announce('CAUGHT BY THE FLASH', 'MOVE AGAIN IN A MOMENT', PALETTE.teal, BATTLE.freezeSeconds)
+        return
+      }
+      const item = outfit.steal(now)
+      if (!item) return
+      if (plan.kind === 'charge') movement.knockback(mix(plan.origin, plan.endpoint, 0.28))
+      cues.play('theft')
+      announce('STOLEN · ' + item.name, 'DODGE TO OPEN A COUNTER', PALETTE.pink, BATTLE.counterSeconds)
+    },
+    counter(plan) {
+      attackView.hide()
+      const player = playerPosition() ?? ARENA.fightSpawn
+      const charge = plan.kind === 'charge'
+      const origin = charge ? closestRack(plan.endpoint) : stylist.position()
+      if (charge) stylist.move(origin, now, 0.25)
+      stylist.stun(now)
+      const remainingInPhase = (view.hp - 1) % GAME.tagsPerPhase + 1
+      priceTags.show(origin, player, charge ? remainingInPhase : 1, outfit.match?.stolen ?? [])
+      announce(charge ? 'THE STYLIST IS STUNNED' : 'COUNTER OPEN',
+        'AIM AND CLICK THE CYAN PRICE TAGS', PALETTE.cyan,
+        charge ? BATTLE.chargeStunSeconds : BATTLE.counterSeconds)
+    },
+    recovery() {
+      attackView.hide()
+      priceTags.hide()
+      stylist.endStun()
+      stylist.move(ARENA.center, now)
+    },
+    frame(plan, stage, fraction) { attackView.frame(plan, stage, fraction, view.reduced) },
+  })
+
+  function fail(error: unknown) {
+    console.error('[DRIP THIEF]', error)
+    restore('Fight interrupted. Your original appearance has been restored.')
+  }
+
+  function grabTag(tag: PriceTag) {
+    if (state.current !== 'FIGHTING' || combat.stage !== 'counter' || !priceTags.consume(tag.slot)) return
+    try {
+      if (tag.item) {
+        const item = outfit.returnItem(tag.item.id)
+        if (item) {
+          recovered++
+          announce('RECOVERED · ' + item.name, 'YOUR OUTFIT INTEGRITY IS BACK UP', PALETTE.cyan, BATTLE.counterSeconds)
+        }
+      }
+      view.hp--
+      cues.play('recovery')
+      if (view.hp === 0) finish('VICTORY')
+    } catch (error) {
+      fail(error)
+    }
+  }
+
+  function restore(status: string, result?: Result) {
     localId = undefined
-    loadStarted = undefined
+    loadedAt = undefined
+    pendingResult = result
     if (state.current !== 'RESTORING') state.enter('RESTORING')
-    ui.status = message
-    ui.action = ''
-    ui.rows = []
+    view.status = status
+    view.banner = undefined
+    view.canStart = false
     try { completeRestore() } catch (error) { console.error('[DRIP THIEF] Restore will retry:', error) }
   }
 
   function completeRestore() {
     outfit.restoreOutfit()
     if (!outfit.overrideCleared) return
+    movement.reset()
+    camera.clear()
+    attackView.hide()
+    cues.stop()
+    priceTags.hide()
+    combat.reset()
+    stylist.reset()
+    countdownUntil = undefined
+    countdownLabel = undefined
+    view.result = pendingResult
     state.enter('READY')
-    ui.button = 'START TEST'
+    if (pendingResult?.outcome === 'VICTORY') {
+      AvatarShape.getMutable(boss).wearables = [...FACE]
+      stylist.emote('dab')
+      cues.play('victory')
+      const player = playerPosition()
+      if (player && !view.reduced) camera.start('victory', player, now)
+    }
+    pendingResult = undefined
   }
 
   function finish(outcome: Outcome) {
+    if (state.current !== 'FIGHTING') return
     state.enter(outcome)
-    const result = scoreMatch(outcome, seconds - matchStarted, 0, 0)
-    restore('Test ended after ' + Math.floor(result.elapsed) + ' seconds. Your original outfit has been restored.')
+    const result = scoreMatch(outcome, now - fightAt, TOTAL_TAGS - view.hp, recovered)
+    restore('', result)
   }
 
-  function updateRows() {
+  function start() {
+    if (!compatible || !view.canStart || state.current !== 'READY' || !outfit.overrideCleared) return
+    state.enter('LOADING')
+    loadedAt = now
+    view.result = undefined
+    view.canStart = false
+    view.status = 'Reading your current outfit…'
+    camera.clear()
+    wardrobe.resetBoss()
+  }
+
+  function beginFight() {
     const match = outfit.match
-    ui.rows = match?.snapshot.wearables.map(({ urn, visible }) => ({
-      urn, visible, state: match.stolen.some(({ id }) => id === urn.toLowerCase()) ? 'STOLEN' : '',
-    })) ?? []
-  }
-
-  const actions = {
-    start() {
-      if (!ui.canStart || !compatible) return
-      if (state.current === 'FIGHTING') {
-        restore('Outfit restored. Start another test when ready.')
-        return
-      }
-      if (state.current !== 'READY') return
-      state.enter('LOADING')
-      loadStarted = seconds
-      ui.canStart = false
-      ui.status = 'Reading your current outfit…'
-    },
-    returnItem() {
-      const stolen = outfit.match?.stolen
-      const item = stolen?.[stolen.length - 1]
-      if (!item) return
-      try {
-        if (outfit.returnItem(item.id)) ui.action = 'Recovered ' + item.name
-        updateRows()
-      } catch (error) {
-        console.error('[DRIP THIEF] Recovery:', error)
-        restore('Wearable recovery stopped. Clearing your outfit override.')
-      }
-    },
-  }
-  setupUi(ui, actions)
-  for (const pad of engine.getEntitiesByTag(ARENA.startTag)) {
-    pointerEventsSystem.onPointerDown({
-      entity: pad,
-      opts: { button: KEY_MAP.priceTag, hoverText: 'START', maxDistance: ARENA.interactionDistance },
-    }, () => {
-      if (state.current === 'READY') actions.start()
+    if (!match || state.current !== 'LOADING') return
+    state.enter('FIGHTING')
+    view.hp = TOTAL_TAGS
+    view.phase = 1
+    view.seconds = PROOF.matchSeconds
+    view.status = ''
+    view.practice = match.practice
+    recovered = 0
+    seen.clear()
+    combat.reset()
+    const first = !introPlayed
+    introPlayed = true
+    fightAt = now
+    countdownUntil = now + BATTLE.countdownSeconds
+    countdownLabel = undefined
+    if (first && !view.reduced) {
+      camera.start('intro', stylist.position(), now)
+      stylist.emote('wave')
+    }
+    void moveLocalPlayer(ARENA.fightSpawn).catch((error) => {
+      if (outfit.match === match && state.current === 'FIGHTING') fail(error)
     })
   }
 
-  watchLocalRecovery(() => localId, () => restore('Test ended. Outfit restored.'))
+  const actions = {
+    start,
+    reset() {
+      restore('Outfit restored. Ready when you are.')
+      void moveLocalPlayer(ARENA.spawn).catch((error) => console.error('[DRIP THIEF] Spawn:', error))
+    },
+    effects() {
+      view.reduced = !view.reduced
+      if (view.reduced) camera.clear()
+    },
+  }
+
+  setupGameHud(view, actions)
+  for (const pad of engine.getEntitiesByTag(ARENA.startTag)) {
+    pointerEventsSystem.onPointerDown({
+      entity: pad,
+      opts: { button: KEY_MAP.priceTag, hoverText: 'START FIGHT', maxDistance: ARENA.interactionDistance },
+    }, start)
+  }
+
+  watchLocalRecovery(() => localId, () => restore('Fight ended. Your original appearance has been restored.'))
   void getExplorerInformation({}).then(({ platform, agent }) => {
     compatible = platform === 'desktop' && agent === 'unity-explorer'
-    if (!compatible) restore(CLIENT_REQUIRED)
-    else state.enter('READY')
-  }).catch(() => { ui.status = CLIENT_REQUIRED })
+    view.status = compatible ? '' : CLIENT_REQUIRED
+    state.enter('READY')
+  }).catch(() => { view.status = CLIENT_REQUIRED })
   if (DEBUG) void getRealm({}).then(({ realmInfo }) => {
     debugEnabled = realmInfo?.isPreview === true
   }).catch(() => {})
 
+  function updateLoading() {
+    if (loadedAt === undefined) return
+    const snapshot = readLocalProfile()
+    const waited = now - loadedAt
+    if (!snapshot) {
+      if (waited >= PROOF.visibilityWaitSeconds) restore('Profile unavailable. Try again in a moment.')
+      return
+    }
+    localId = snapshot.playerId
+    if (waited < PROOF.visibilityWaitSeconds && snapshot.wearables.some(({ visible }) => visible === undefined)) return
+    loadedAt = undefined
+    void outfit.start(snapshot, getCatalog).then((match) => { if (match) beginFight() }).catch(fail)
+  }
+
   engine.addSystem((dt) => {
-    seconds += dt
+    now += dt
     try {
       if (state.current === 'RESTORING') completeRestore()
       if (!compatible) return
-      if (loadStarted !== undefined) {
-        const candidate = readLocalProfile()
-        const waited = seconds - loadStarted
-        if (!candidate) {
-          if (waited >= PROOF.visibilityWaitSeconds) restore('Profile unavailable. Wait a moment and try again.')
-          return
-        }
-        localId = candidate.playerId
-        if (waited < PROOF.visibilityWaitSeconds && candidate.wearables.some(({ visible }) => visible === undefined)) return
-        loadStarted = undefined
-        void outfit.start(candidate, getCatalog).then((match) => {
-          if (!match) return
-          state.enter('FIGHTING')
-          matchStarted = seconds
-          ui.button = 'END TEST'
-          ui.status = match.practice
-            ? 'Practice mode. Your actual outfit stays on.'
-            : match.items.length + ' visible items can be stolen. E to test a transfer.'
-          updateRows()
-        }).catch((error) => {
-          console.error('[DRIP THIEF] Outfit start:', error)
-          restore('Outfit test could not start. Try again.')
-        })
-        return
+      if (now >= bannerUntil) view.banner = undefined
+      const player = playerPosition()
+      if (!player) return
+      const info = EngineInfo.getOrNull(engine.RootEntity)
+      if (!announced && info && !info.sceneHidden) {
+        announced = true
+        announce('THE STYLIST', 'She takes your look. Win it back.', PALETTE.pink, BATTLE.introCardSeconds)
       }
+      view.canStart = state.current === 'READY'
+      if (state.current === 'LOADING') updateLoading()
+      if (state.current === 'READY' && pressed(KEY_MAP.confirm)) start()
+      const fighting = state.current === 'FIGHTING'
+      camera.tick(fighting && countdownUntil !== undefined ? stylist.position() : player, now)
+      stylist.tick(now, player, fighting)
+      movement.tick(now)
+      if (!fighting) return
       const match = outfit.match
-      ui.canStart = state.current === 'FIGHTING' || (state.current === 'READY' && Boolean(readLocalProfile()))
-      if (!match) return
-      if (seconds - matchStarted >= PROOF.matchSeconds) {
-        finish('DEFEAT')
-        return
+      if (!match) throw new Error('Fight is missing its outfit snapshot')
+      if (debugEnabled && pressed(KEY_MAP.debugOutfit)) showDebug = !showDebug
+      if (debugEnabled && pressed(KEY_MAP.debugReset)) { actions.reset(); return }
+      view.debug = showDebug ? match.snapshot.wearables.map(({ urn, visible }) => String(visible) + ' ' + urn) : []
+      view.seconds = Math.max(0, PROOF.matchSeconds - (now - fightAt))
+      if (view.seconds === 0) { finish('DEFEAT'); return }
+
+      if (countdownUntil !== undefined) {
+        if (pressed(KEY_MAP.confirm)) camera.clear()
+        const count = Math.ceil(countdownUntil - now)
+        if (count > 0 && count !== countdownLabel) {
+          countdownLabel = count
+          announce(String(count), view.practice ? 'PRACTICE MODE · YOUR REAL OUTFIT STAYS ON' : 'GET READY · E SKIPS INTRO',
+            PALETTE.gold, 1)
+        }
+        if (count > 0) return
+        countdownUntil = undefined
+        camera.clear()
+        stylist.move(ARENA.center, now)
       }
-      if (debugEnabled && pressed(KEY_MAP.debugOutfit)) ui.showDebug = !ui.showDebug
-      if (debugEnabled && pressed(KEY_MAP.debugReset)) {
-        restore('Debug reset. Outfit restored.')
-        return
-      }
-      if (pressed(KEY_MAP.confirm)) {
-        const item = outfit.steal(seconds)
-        if (!item) return
-        ui.action = 'Stolen: ' + item.name
-        updateRows()
-        if (outfit.match && outfitIsEmpty(outfit.match.items.length, outfit.match.stolen.length)) finish('DEFEAT')
-      }
+      view.phase = getPhase(view.hp)
+      combat.tick(dt, view.phase, match.items.length, ARENA.center, player)
+      priceTags.tick(now, view.reduced)
+      if (outfit.match && outfitIsEmpty(outfit.match.items.length, outfit.match.stolen.length)) finish('DEFEAT')
     } catch (error) {
-      console.error('[DRIP THIEF] Outfit test:', error)
-      restore('Outfit test stopped. Clearing your outfit override.')
+      fail(error)
+    } finally {
+      view.mode = state.current
+      view.items = outfit.match?.items ?? []
+      view.stolen = outfit.match?.stolen ?? []
+      view.tags = priceTags.available
+      if (state.current !== 'FIGHTING') view.debug = []
     }
   })
 }

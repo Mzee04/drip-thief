@@ -3,6 +3,8 @@ const { test } = require('node:test')
 const { createGameState } = require('../.test-build/game/state.js')
 const { outfitIsEmpty, getPhase, TOTAL_TAGS } = require('../.test-build/game/health.js')
 const { scoreMatch } = require('../.test-build/game/scoring.js')
+const { createCombat, attackHits, planAttack } = require('../.test-build/game/combat.js')
+const { ARENA, BATTLE } = require('../.test-build/config.js')
 
 test('victory and defeat require restoration before replay', () => {
   const state = createGameState()
@@ -31,4 +33,73 @@ test('clear ranks and time bonus observe the five-minute cap', () => {
   assert.equal(scoreMatch('VICTORY', 210, 12, 0).rank, 'B')
   assert.equal(scoreMatch('DEFEAT', 400, 3, 2).elapsed, 300)
   assert.equal(scoreMatch('DEFEAT', 80, 3, 2).points, 350)
+})
+
+test('Scissor Sweep can be jumped or cleared by reaching the outside', () => {
+  const origin = ARENA.center
+  const player = { ...origin, z: origin.z - 5 }
+  const attack = planAttack('sweep', origin, player)
+  assert.equal(attackHits(attack, player, 0, 1), true)
+  assert.equal(attackHits(attack, { ...player, y: 1 }, 0, 1), false)
+  assert.equal(attackHits(attack, { ...player, z: player.z - BATTLE.sweepRadius }, 0, 1), false)
+})
+
+test('Runway Charge is locked to its marked lane and can be dodged sideways', () => {
+  const origin = ARENA.center
+  const target = { ...origin, z: origin.z - 6 }
+  const attack = planAttack('charge', origin, target)
+  assert.ok(Math.abs(attack.endpoint.z - ARENA.safeMin) < 1e-9)
+  assert.equal(attackHits(attack, target, 0, 1), true)
+  assert.equal(attackHits(attack, { ...target, x: target.x + 2 }, 0, 1), false)
+})
+
+test('Flash Photo marks distinct zones and an unmarked gap is safe', () => {
+  const origin = ARENA.center
+  const target = { ...origin, z: origin.z - 6 }
+  const attack = planAttack('photo', origin, target)
+  assert.equal(attack.zones.length, 3)
+  assert.ok(attack.zones.every((zone) => attackHits(attack, zone, 0, 1)))
+  assert.equal(attackHits(attack, { ...target, z: target.z - 3 }, 0, 1), false)
+})
+
+test('combat gives the full warning and emits at most one hit in its active window', () => {
+  let hits = 0
+  let warningAt = 0
+  let activeAt = 0
+  let now = 0
+  const combat = createCombat({
+    warning: () => { warningAt = now },
+    active: () => { activeAt = now },
+    hit: () => { hits++ },
+    counter() {},
+    recovery() {},
+    frame() {},
+  })
+  const player = { ...ARENA.center, z: ARENA.center.z - 4 }
+  for (let tick = 0; tick < 300 && combat.stage !== 'recovery'; tick++) {
+    now += 0.01
+    combat.tick(0.01, 1, 4, ARENA.center, player)
+    if (combat.stage === 'warning') assert.equal(hits, 0)
+  }
+  assert.ok(activeAt - warningAt >= BATTLE.warningSeconds - 1e-9)
+  assert.equal(hits, 1)
+})
+
+test('a dodge opens a protected counter window', () => {
+  let hits = 0
+  let counters = 0
+  const combat = createCombat({
+    warning() {},
+    active() {},
+    hit: () => { hits++ },
+    counter: () => { counters++ },
+    recovery() {},
+    frame() {},
+  })
+  const safe = { ...ARENA.center, y: 1 }
+  for (let tick = 0; tick < 30; tick++) combat.tick(0.1, 1, 4, ARENA.center, safe)
+  assert.equal(combat.stage, 'counter')
+  for (let tick = 0; tick < 10; tick++) combat.tick(0.1, 1, 4, ARENA.center, ARENA.center)
+  assert.equal(counters, 1)
+  assert.equal(hits, 0)
 })
