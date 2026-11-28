@@ -46,7 +46,8 @@ export function eligibleWearables(snapshot: OutfitSnapshot, catalog: Catalog): O
     const entry = catalog.get(id)
     if (!entry || !categoryRank.has(entry.category) || !entry.bodies.includes(body) || items.has(id)) continue
     const category = entry.category as Category
-    items.set(id, { id, name: entry.name || category.replace(/_/g, ' '), category, urn })
+    const name = (entry.name || category).replace(/_/g, ' ').replace(/^\S/, (letter) => letter.toUpperCase())
+    items.set(id, { id, name, category, urn })
   }
   return [...items.values()]
     .sort((a, b) => categoryRank.get(a.category)! - categoryRank.get(b.category)!)

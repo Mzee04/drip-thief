@@ -98,7 +98,7 @@ export function setupGameLoop() {
       const remainingInPhase = (view.hp - 1) % GAME.tagsPerPhase + 1
       priceTags.show(origin, player, charge ? remainingInPhase : 1, outfit.match?.stolen ?? [])
       announce(charge ? 'THE STYLIST IS STUNNED' : 'COUNTER OPEN',
-        'AIM AND CLICK THE CYAN PRICE TAGS', PALETTE.cyan,
+        'CLICK A CYAN TAG OR PRESS E NEARBY', PALETTE.cyan,
         charge ? BATTLE.chargeStunSeconds : BATTLE.counterSeconds)
     },
     recovery() {
@@ -308,6 +308,7 @@ export function setupGameLoop() {
       }
       view.phase = getPhase(view.hp)
       combat.tick(dt, view.phase, match.items.length, ARENA.center, player)
+      if (combat.stage === 'counter' && pressed(KEY_MAP.confirm)) priceTags.grabNearest(player)
       priceTags.tick(now, view.reduced)
       if (outfit.match && outfitIsEmpty(outfit.match.items.length, outfit.match.stolen.length)) finish('DEFEAT')
     } catch (error) {

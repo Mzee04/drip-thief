@@ -42,6 +42,19 @@ export function createPriceTags(onGrab: (tag: PriceTag) => void) {
   return {
     get available() { return active.size },
     hide,
+    grabNearest(player: Position) {
+      let nearest: number | undefined
+      let range = BATTLE.tagReach ** 2
+      for (const slot of active) {
+        const position = Transform.get(entries[slot].entity).position
+        const distance = (position.x - player.x) ** 2 + (position.z - player.z) ** 2
+        if (distance <= range) {
+          nearest = slot
+          range = distance
+        }
+      }
+      if (nearest !== undefined) onGrab({ slot: nearest, item: links.get(nearest) })
+    },
     consume(slot: number) {
       if (!active.delete(slot)) return false
       links.delete(slot)
