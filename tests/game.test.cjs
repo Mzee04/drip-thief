@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const { test } = require('node:test')
 const { createGameState } = require('../.test-build/game/state.js')
-const { outfitIsEmpty, getPhase, TOTAL_TAGS } = require('../.test-build/game/health.js')
+const { outfitIsEmpty, getPhase, getRoundOutcome, TOTAL_TAGS } = require('../.test-build/game/health.js')
 const { scoreMatch } = require('../.test-build/game/scoring.js')
 const { createCombat, attackHits, planAttack } = require('../.test-build/game/combat.js')
 const { ARENA, BATTLE } = require('../.test-build/config.js')
@@ -25,6 +25,14 @@ test('phase and outcome boundaries use tags and actual outfit size', () => {
   assert.deepEqual([12, 9, 8, 5, 4, 0].map(getPhase), [1, 1, 2, 2, 3, 3])
   assert.equal(outfitIsEmpty(1, 1), true)
   assert.equal(outfitIsEmpty(3, 2), false)
+})
+
+test('the last tag wins, an empty outfit loses, and timeout loses with items intact', () => {
+  assert.equal(getRoundOutcome(1, 1, 4, 3), undefined)
+  assert.equal(getRoundOutcome(0, 1, 4, 3), 'VICTORY')
+  assert.equal(getRoundOutcome(1, 1, 4, 4), 'DEFEAT')
+  assert.equal(getRoundOutcome(1, 0, 4, 0), 'DEFEAT')
+  assert.equal(getRoundOutcome(0, 0, 4, 0), 'DEFEAT')
 })
 
 test('clear ranks and time bonus observe the five-minute cap', () => {

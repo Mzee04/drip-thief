@@ -10,7 +10,7 @@ import { createBossWardrobe, createStylistMotion, findStylist } from '../boss/st
 import { createPriceTags, type PriceTag } from '../collectibles/priceTags'
 import { ARENA, BATTLE, DEBUG, FACE, GAME, PALETTE, PROOF } from '../config'
 import { createCombat, type Attack } from '../game/combat'
-import { getPhase, outfitIsEmpty, TOTAL_TAGS } from '../game/health'
+import { getPhase, getRoundOutcome, TOTAL_TAGS } from '../game/health'
 import { scoreMatch, type Result } from '../game/scoring'
 import { createGameState, type Outcome } from '../game/state'
 import { setupGameHud, type GameHud } from '../ui/hud'
@@ -129,7 +129,7 @@ export function setupGameLoop() {
       }
       view.hp--
       cues.play('recovery')
-      if (view.hp === 0) finish('VICTORY')
+      checkOutcome()
     } catch (error) {
       fail(error)
     }
@@ -179,6 +179,15 @@ export function setupGameLoop() {
     state.enter(outcome)
     const result = scoreMatch(outcome, now - fightAt, TOTAL_TAGS - view.hp, recovered)
     restore('', result)
+  }
+
+  function checkOutcome() {
+    const match = outfit.match
+    if (!match || state.current !== 'FIGHTING') return false
+    const outcome = getRoundOutcome(view.hp, view.seconds, match.items.length, match.stolen.length)
+    if (!outcome) return false
+    finish(outcome)
+    return true
   }
 
   function start() {
@@ -291,7 +300,7 @@ export function setupGameLoop() {
       if (debugEnabled && pressed(KEY_MAP.debugReset)) { actions.reset(); return }
       view.debug = showDebug ? match.snapshot.wearables.map(({ urn, visible }) => String(visible) + ' ' + urn) : []
       view.seconds = Math.max(0, PROOF.matchSeconds - (now - fightAt))
-      if (view.seconds === 0) { finish('DEFEAT'); return }
+      if (checkOutcome()) return
 
       if (countdownUntil !== undefined) {
         if (pressed(KEY_MAP.confirm)) camera.clear()
@@ -310,7 +319,7 @@ export function setupGameLoop() {
       combat.tick(dt, view.phase, match.items.length, ARENA.center, player)
       if (combat.stage === 'counter' && pressed(KEY_MAP.confirm)) priceTags.grabNearest(player)
       priceTags.tick(now, view.reduced)
-      if (outfit.match && outfitIsEmpty(outfit.match.items.length, outfit.match.stolen.length)) finish('DEFEAT')
+      checkOutcome()
     } catch (error) {
       fail(error)
     } finally {
