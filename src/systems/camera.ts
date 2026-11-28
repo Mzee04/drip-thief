@@ -37,6 +37,7 @@ export function createFightCamera() {
   return {
     clear,
     get playing() { return shot !== undefined },
+    get showingVictory() { return shot === 'victory' },
     start(type: 'intro' | 'victory', focus: Position, now: number) {
       shot = type
       began = now

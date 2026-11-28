@@ -6,6 +6,7 @@ const scene = JSON.parse(readFileSync(file, 'utf8'))
 const firstArenaEntity = 600
 const generatedTag = 'catwalk-layout'
 const tutorialTag = 'catwalk-tutorial'
+const entranceTag = 'catwalk-entrance'
 const root = '0'
 const obsidian = '#100B19'
 const violet = '#8B5CF6'
@@ -95,7 +96,7 @@ function text(name, copy, position, fontSize, tint = white, tag) {
 function spotlight(name, x, z, tint) {
   const id = entity(name, [x, 8.4, z], undefined, { x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 })
   put('core::LightSource', id, {
-    active: true, color: color(tint), intensity: 20000, range: 19, shadow: true,
+    active: true, color: color(tint), intensity: 20000, range: 19, shadow: false,
     type: { $case: 'spot', spot: { innerAngle: 25, outerAngle: 52 } }
   })
 }
@@ -157,14 +158,14 @@ shape('Throne inset', [16, 4, 29.73], [5.7, 5.25, 0.08], '#402A55')
 for (const x of [12.65, 19.35]) {
   shape('Throne side light', [x, 4.02, 29.65], [0.12, 5.95, 0.09], pink, { glow: 1.7 })
 }
-shape('Entrance arch left', [10.82, 2.46, 3], [0.52, 4.9, 3.4], '#302140')
-shape('Entrance arch right', [21.18, 2.46, 3], [0.52, 4.9, 3.4], '#302140')
-shape('Entrance header', [16, 4.92, 3], [10.9, 0.64, 3.4], '#302140')
-shape('Entrance trim', [16, 4.64, 4.73], [10.2, 0.09, 0.10], violet, { glow: 1.18 })
+shape('Entrance arch left', [10.82, 2.46, 3], [0.52, 4.9, 3.4], '#302140', { tag: entranceTag })
+shape('Entrance arch right', [21.18, 2.46, 3], [0.52, 4.9, 3.4], '#302140', { tag: entranceTag })
+shape('Entrance header', [16, 4.92, 3], [10.9, 0.64, 3.4], '#302140', { tag: entranceTag })
+shape('Entrance trim', [16, 4.64, 4.73], [10.2, 0.09, 0.10], violet, { glow: 1.18, tag: entranceTag })
 shape('Start pad', [16, 0.125, 5.65], [2.8, 0.06, 1.7], '#067381', { glow: 0.6, collider: 1, tag: 'catwalk-start' })
 shape('Start pad stripe', [16, 0.169, 4.86], [2.65, 0.02, 0.08], cyan, { glow: 1 })
 text('Start pad marker', 'START', [16, 0.5, 5.08], 2.6, cyan)
-text('Title', 'DRIP THIEF', [16, 5.3, 4.8], 4.5, white)
+text('Title', 'DRIP THIEF', [16, 5.3, 4.8], 4.5, white, entranceTag)
 shape('Tutorial billboard', [9.6, 2.45, 11.4], [6.1, 2.65, 0.28], '#22182D', { tag: tutorialTag })
 shape('Tutorial sidebar', [6.6, 2.45, 11.23], [0.09, 2.47, 0.08], violet, { glow: 1, tag: tutorialTag })
 text('Runway instructions', 'THE STYLIST WANTS YOUR OUTFIT\n\nDODGE  ·  CLICK PRICE TAGS\nWASD MOVE  ·  SPACE JUMP', [9.6, 2.58, 11.24], 2.08, white, tutorialTag)

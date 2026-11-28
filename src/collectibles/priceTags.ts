@@ -1,41 +1,40 @@
 import {
-  Billboard, ColliderLayer, MeshCollider, TextShape, Transform, engine, pointerEventsSystem, type Entity,
+  Billboard, ColliderLayer, MeshCollider, PointerEvents, TextShape, Transform, engine, pointerEventsSystem, type Entity,
 } from '@dcl/sdk/ecs'
 import { Color3, Color4, Vector3 } from '@dcl/sdk/math'
 import type { OutfitItem } from '../avatar/outfit'
 import { effectMesh, setVisible } from '../boss/abilities'
-import { ARENA, BATTLE, GAME, PALETTE } from '../config'
+import { ARENA, BATTLE, FX, GAME, PALETTE } from '../config'
 import { KEY_MAP } from '../systems/input'
 import type { Position } from '../systems/collisions'
 
 export type PriceTag = { slot: number; item?: OutfitItem }
 
 export function createPriceTags(onGrab: (tag: PriceTag) => void) {
-  const entries = Array.from({ length: GAME.tagsPerPhase }, (_, slot) => {
+  const entries = Array.from({ length: GAME.tagsPerCharge }, () => {
     const entity = effectMesh('box', PALETTE.cyan)
     const label = engine.addEntity()
     Transform.create(label)
     Billboard.create(label)
-    pointerEventsSystem.onPointerDown({
-      entity,
-      opts: {
-        button: KEY_MAP.priceTag, hoverText: 'GRAB TAG', showFeedback: true, maxDistance: BATTLE.tagReach,
-      },
-    }, () => {
-      if (active.has(slot)) onGrab({ slot, item: links.get(slot) })
-    })
     return { entity, label, baseY: 0 }
   })
   const active = new Set<number>()
   const links = new Map<number, OutfitItem>()
+  let nextAnimation = 0
 
   function hidePart(entity: Entity, label: Entity) {
     setVisible(entity, false)
     TextShape.deleteFrom(label)
+    pointerEventsSystem.removeOnPointerDown(entity)
+    // The SDK keeps the empty component after removing its last handler.
+    PointerEvents.deleteFrom(entity)
     MeshCollider.deleteFrom(entity)
   }
   function hide() {
-    for (const { entity, label } of entries) hidePart(entity, label)
+    for (const slot of active) {
+      const { entity, label } = entries[slot]
+      hidePart(entity, label)
+    }
     active.clear()
     links.clear()
   }
@@ -86,13 +85,22 @@ export function createPriceTags(onGrab: (tag: PriceTag) => void) {
           outlineWidth: 0.12, outlineColor: Color3.fromHexString(PALETTE.obsidian),
         })
         MeshCollider.setBox(entity, ColliderLayer.CL_POINTER)
+        pointerEventsSystem.onPointerDown({
+          entity,
+          opts: {
+            button: KEY_MAP.priceTag, hoverText: 'GRAB TAG', showFeedback: true, maxDistance: BATTLE.tagReach,
+          },
+        }, () => {
+          if (active.has(i)) onGrab({ slot: i, item: links.get(i) })
+        })
         setVisible(entity, true)
         active.add(i)
         if (item) links.set(i, item)
       }
     },
     tick(now: number, reduced: boolean) {
-      if (reduced) return
+      if (reduced || !active.size || now < nextAnimation) return
+      nextAnimation = now + FX.updateSeconds
       for (const slot of active) {
         const { entity, label, baseY } = entries[slot]
         const y = baseY + Math.sin(now * 4.4 + slot) * 0.14

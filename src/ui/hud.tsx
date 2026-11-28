@@ -55,6 +55,8 @@ function action(copy: string, onMouseDown: () => void, background = '#443367', w
 }
 
 export function setupGameHud(view: GameHud, actions: { start(): void; reset(): void; effects(): void }) {
+  let helpOpen = true
+  const toggleHelp = () => { helpOpen = !helpOpen }
   ReactEcsRenderer.setUiRenderer(() => {
     const inFight = view.mode === 'FIGHTING'
     const hp = Math.max(0, view.hp)
@@ -91,7 +93,7 @@ export function setupGameHud(view: GameHud, actions: { start(): void; reset(): v
             </UiEntity>
           })}
         </UiEntity>
-        {label(view.tags ? recoveryPrompt + '  ·  CLICK OR PRESS E' : 'WASD MOVE  ·  SPACE JUMP', 16, 22)}
+        {view.tags > 0 && label(recoveryPrompt + '  ·  CLICK OR PRESS E', 16, 22)}
       </UiEntity>}
       {view.banner && <UiEntity uiTransform={{
         positionType: 'absolute', position: { top: inFight ? 145 : 30, left: '28%', right: '28%' },
@@ -113,6 +115,18 @@ export function setupGameHud(view: GameHud, actions: { start(): void; reset(): v
             {label('Your outfit is your health.', 20, 26, cyan)}
             {label(SCENE_ONLY, 16, 44, ink, 'wrap')}
             {label(CLIENT_REQUIRED, 15, 28)}
+            {helpOpen && <UiEntity uiBackground={{ color: tint('#282137') }} uiTransform={{
+              width: '100%', padding: 8, margin: { top: 6 }, flexDirection: 'column', alignItems: 'center',
+            }}>
+              {label('HOW TO PLAY', 17, 24, cyan)}
+              {label('Collect all ' + TOTAL_TAGS + ' tags before time runs out.', 16, 24)}
+              {label('WASD move. Space jump.', 16, 24)}
+              {label('Dodge, then click a cyan tag or press E nearby to win back stolen gear.', 16, 46, ink, 'wrap')}
+              {action('CLOSE HOW TO PLAY', toggleHelp, '#443367')}
+            </UiEntity>}
+            {!helpOpen && <UiEntity uiTransform={{ width: '100%', alignItems: 'center' }}>
+              {action('HOW TO PLAY', toggleHelp, '#282137')}
+            </UiEntity>}
           </UiEntity>}
         {view.status && label(view.status, 16, 40, ink, 'wrap')}
         {view.canStart && action(view.result ? (won ? 'PLAY AGAIN' : 'TRY AGAIN') : 'START FIGHT', actions.start)}
@@ -120,7 +134,9 @@ export function setupGameHud(view: GameHud, actions: { start(): void; reset(): v
         {action('REDUCED EFFECTS ' + (view.reduced ? 'ON' : 'OFF'), actions.effects, '#282137')}
       </UiEntity>}
       {inFight && <UiEntity uiTransform={{ positionType: 'absolute', position: { bottom: 15, right: '4%' },
-        alignItems: 'center', flexDirection: 'column', width: 200 }}>
+        alignItems: 'center', flexDirection: 'column', width: 246, padding: 6 }} uiBackground={{ color: shell }}>
+        {label('WASD MOVE  ·  SPACE JUMP', 14, 22)}
+        {label('CLICK TAG  ·  E NEARBY', 14, 22)}
         {action('RESET FIGHT', actions.reset, '#282137', 145)}
         {label('Esc frees the cursor', 12, 18)}
       </UiEntity>}

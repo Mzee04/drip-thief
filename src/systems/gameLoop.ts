@@ -8,9 +8,9 @@ import { attackText, createAttackView, createCues } from '../boss/attacks'
 import { createCatwalkEffects } from '../boss/catwalkEffects'
 import { createBossWardrobe, createStylistMotion, findStylist } from '../boss/stylist'
 import { createPriceTags, type PriceTag } from '../collectibles/priceTags'
-import { ARENA, BATTLE, DEBUG, FACE, GAME, PALETTE, PROOF } from '../config'
+import { ARENA, BATTLE, DEBUG, FACE, PALETTE, PROOF } from '../config'
 import { createCombat, type Attack } from '../game/combat'
-import { getPhase, getRoundOutcome, TOTAL_TAGS } from '../game/health'
+import { getExposedTagCount, getPhase, getRoundOutcome, TOTAL_TAGS } from '../game/health'
 import { scoreMatch, type Result } from '../game/scoring'
 import { createGameState, type Outcome } from '../game/state'
 import { setupGameHud, type GameHud } from '../ui/hud'
@@ -48,11 +48,13 @@ export function setupGameLoop() {
   let showDebug = false
   let recovered = 0
   let pendingResult: Result | undefined
+  const noItems: GameHud['items'] = []
+  const noDebug: GameHud['debug'] = []
 
   const view: GameHud = {
     mode: state.current, canStart: false, reduced: false, practice: false,
     seconds: PROOF.matchSeconds, phase: 1, hp: TOTAL_TAGS,
-    items: [], stolen: [], tags: 0, status: 'Waiting for your avatar…', debug: [],
+    items: noItems, stolen: noItems, tags: 0, status: 'Waiting for your avatar…', debug: noDebug,
   }
 
   function announce(title: string, hint: string, color: string, duration: number) {
@@ -61,12 +63,12 @@ export function setupGameLoop() {
   }
 
   const combat = createCombat({
-    warning(plan) {
+    warning(plan, seconds) {
       const copy = attackText[plan.kind]
       const first = !seen.has(plan.kind)
       seen.add(plan.kind)
       const title = first ? 'ATTACK ' + copy.order + '/3 ' + copy.title : copy.title
-      announce(title, copy.hint, copy.color, first ? BATTLE.firstUseCardSeconds : BATTLE.warningSeconds)
+      announce(title, copy.hint, copy.color, first ? Math.max(seconds, BATTLE.firstUseCardSeconds) : seconds)
       cues.play(plan.kind)
       if (plan.kind === 'charge') stylist.emote('handsair')
       attackView.frame(plan, 'warning', 0, view.reduced)
@@ -95,8 +97,7 @@ export function setupGameLoop() {
       const origin = charge ? closestRack(plan.endpoint) : stylist.position()
       if (charge) stylist.move(origin, now, 0.25)
       stylist.stun(now)
-      const remainingInPhase = (view.hp - 1) % GAME.tagsPerPhase + 1
-      priceTags.show(origin, player, charge ? remainingInPhase : 1, outfit.match?.stolen ?? [])
+      priceTags.show(origin, player, getExposedTagCount(view.hp, charge), outfit.match?.stolen ?? [])
       announce(charge ? 'THE STYLIST IS STUNNED' : 'COUNTER OPEN',
         'CLICK A CYAN TAG OR PRESS E NEARBY', PALETTE.cyan,
         charge ? BATTLE.chargeStunSeconds : BATTLE.counterSeconds)
@@ -288,7 +289,7 @@ export function setupGameLoop() {
       if (state.current === 'LOADING') updateLoading()
       if (state.current === 'READY' && pressed(KEY_MAP.confirm)) start()
       const fighting = state.current === 'FIGHTING'
-      catwalk.tick(now, stylist.position(), view.phase, fighting, outfit.match?.stolen.length ?? 0,
+      catwalk.tick(now, stylist.position(), view.phase, fighting, camera.showingVictory, outfit.match?.stolen.length ?? 0,
         combat.stage === 'counter', view.reduced)
       camera.tick(fighting && countdownUntil !== undefined ? stylist.position() : player, now)
       stylist.tick(now, player, fighting)
@@ -298,8 +299,8 @@ export function setupGameLoop() {
       if (!match) throw new Error('Fight is missing its outfit snapshot')
       if (debugEnabled && pressed(KEY_MAP.debugOutfit)) showDebug = !showDebug
       if (debugEnabled && pressed(KEY_MAP.debugReset)) { actions.reset(); return }
-      view.debug = showDebug ? match.snapshot.wearables.map(({ urn, visible }) => String(visible) + ' ' + urn) : []
-      view.seconds = Math.max(0, PROOF.matchSeconds - (now - fightAt))
+      view.debug = showDebug ? match.snapshot.wearables.map(({ urn, visible }) => String(visible) + ' ' + urn) : noDebug
+      view.seconds = Math.max(0, Math.ceil(PROOF.matchSeconds - (now - fightAt)))
       if (checkOutcome()) return
 
       if (countdownUntil !== undefined) {
@@ -324,10 +325,10 @@ export function setupGameLoop() {
       fail(error)
     } finally {
       view.mode = state.current
-      view.items = outfit.match?.items ?? []
-      view.stolen = outfit.match?.stolen ?? []
+      view.items = outfit.match?.items ?? noItems
+      view.stolen = outfit.match?.stolen ?? noItems
       view.tags = priceTags.available
-      if (state.current !== 'FIGHTING') view.debug = []
+      if (state.current !== 'FIGHTING') view.debug = noDebug
     }
   })
 }

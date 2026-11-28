@@ -52,7 +52,7 @@ export function attackHits(plan: AttackPlan, player: Position, previous: number,
 }
 
 type CombatHooks = {
-  warning(plan: AttackPlan): void
+  warning(plan: AttackPlan, seconds: number): void
   active(plan: AttackPlan): void
   hit(plan: AttackPlan): void
   counter(plan: AttackPlan): void
@@ -66,6 +66,7 @@ export function createCombat(hooks: CombatHooks) {
   let duration = BATTLE.firstAttackDelay
   let plan: AttackPlan | undefined
   let used = 0
+  let attackPhase = 1
   let hit = false
 
   function setStage(next: AttackStage, seconds: number) {
@@ -81,12 +82,17 @@ export function createCombat(hooks: CombatHooks) {
       plan = undefined
       hit = false
       used = 0
+      attackPhase = 1
     },
     tick(dt: number, phase: number, supportedHealth: number, origin: Position, target: Position) {
       const elapsedBefore = duration - remaining
       remaining -= dt
       const progress = Math.min(1, (duration - remaining) / duration)
       if (stage === 'idle' && remaining <= 0) {
+        if (attackPhase !== phase) {
+          attackPhase = phase
+          used = 0
+        }
         const order = phase === 1 ? early : late
         plan = planAttack(order[used++ % order.length], origin, target)
         hit = false
@@ -94,11 +100,11 @@ export function createCombat(hooks: CombatHooks) {
         const warning = BATTLE.warningSeconds - (phase - 1) * BATTLE.phaseWarningDecrease +
           assist * BATTLE.lowHealthWarningBonus
         setStage('warning', Math.max(BATTLE.minWarningSeconds, warning))
-        hooks.warning(plan)
+        hooks.warning(plan, duration)
         return
       }
       if (!plan) return
-      hooks.frame(plan, stage, progress)
+      if (stage === 'warning' || stage === 'active') hooks.frame(plan, stage, progress)
       if (stage === 'active' && !hit && attackHits(plan, target, elapsedBefore / duration, progress)) {
         hit = true
         hooks.hit(plan)
@@ -116,7 +122,7 @@ export function createCombat(hooks: CombatHooks) {
         hooks.recovery()
       } else if (stage === 'recovery') {
         plan = undefined
-        setStage('idle', BATTLE.firstAttackDelay)
+        setStage('idle', BATTLE.betweenAttacks[phase - 1])
       }
     },
   }

@@ -34,19 +34,21 @@ export const CATEGORY_ORDER = [
 export const DEBUG = false
 
 export const GAME = {
-  tagsPerPhase: 4,
+  tagsPerPhase: 8,
+  tagsPerCharge: 4,
   phases: 3,
   scorePerTag: 100,
   scorePerRecovery: 25,
   scorePerSecondRemaining: 2,
-  rankSSeconds: 150,
-  rankASeconds: 210,
+  rankSSeconds: 200,
+  rankASeconds: 240,
 }
 
 export const ARENA = {
   startTag: 'catwalk-start',
   rackTag: 'crash-rack',
   tutorialTag: 'catwalk-tutorial',
+  entranceTag: 'catwalk-entrance',
   interactionDistance: 6,
   center: { x: 16, y: 0.12, z: 16 },
   spawn: { x: 16, y: 0.15, z: 4 },
@@ -56,6 +58,7 @@ export const ARENA = {
 }
 
 export const FX = {
+  updateSeconds: 1 / 20,
   crownHeight: 6.17,
   trailSeconds: 0.62,
   pulseSeconds: 0.62,
@@ -79,9 +82,10 @@ export const PALETTE = {
 export const BATTLE = {
   warningSeconds: 1.2,
   activeSeconds: 0.3,
-  recoverySeconds: 1.5,
-  chargeStunSeconds: 4,
-  counterSeconds: 2.8,
+  recoverySeconds: 2.1,
+  betweenAttacks: [10.8, 10.25, 9.7],
+  chargeStunSeconds: 4.4,
+  counterSeconds: 3.2,
   freezeSeconds: 1.5,
   countdownSeconds: 2.5,
   firstAttackDelay: 1.15,

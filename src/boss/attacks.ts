@@ -50,10 +50,13 @@ export function createAttackView() {
     hide,
     frame(plan: AttackPlan, stage: AttackStage, progress: number, reduced: boolean) {
       if (stage !== 'warning' && stage !== 'active') return
+      if (plan.kind !== 'sweep' && (stage !== 'warning' || progress !== 0)) return
       const floor = ARENA.center.y + 0.047
       if (plan.kind === 'sweep') {
         const radius = stage === 'warning' ? BATTLE.sweepRadius : Math.max(0.25, progress * BATTLE.sweepRadius)
-        placeRing(sweep, plan.origin, radius, floor, stage === 'warning' ? 0.11 : 0.31)
+        if (stage === 'active' || progress === 0) {
+          placeRing(sweep, plan.origin, radius, floor, stage === 'warning' ? 0.11 : 0.31)
+        }
         if (stage === 'warning' && !reduced) {
           for (const [index, entity] of scissors.entries()) {
             const pose = Transform.getMutable(entity)

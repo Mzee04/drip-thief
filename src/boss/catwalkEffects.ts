@@ -12,10 +12,11 @@ export function createCatwalkEffects() {
   const pulse = Array.from({ length: FX.pulseSegments }, () => effectMesh('box', PALETTE.cyan))
   const confetti = Array.from({ length: FX.confettiCount }, (_, i) =>
     effectMesh('box', i % 3 === 0 ? PALETTE.white : PALETTE.gold))
-  const sign = [...engine.getEntitiesByTag(ARENA.tutorialTag)].map((entity) => ({
-    entity, text: TextShape.getOrNull(entity),
-  }))
-  let signHidden = false
+  const foreground = [...new Set([
+    ...engine.getEntitiesByTag(ARENA.tutorialTag), ...engine.getEntitiesByTag(ARENA.entranceTag),
+  ])].map((entity) => ({ entity, text: TextShape.getOrNull(entity) }))
+  let foregroundHidden = false
+  let nextAnimation = 0
   let phase = 1
   let transfer: { from: Position; to: Position; at: number } | undefined
   let reclaim: { position: Position; at: number } | undefined
@@ -37,16 +38,20 @@ export function createCatwalkEffects() {
       hide(pulse)
       hide(confetti)
     },
-    tick(now: number, boss: Position, stage: number, fighting: boolean, stolen: number, counter: boolean, reduced: boolean) {
-      if (signHidden !== fighting) {
-        signHidden = fighting
-        for (const { entity, text } of sign) {
+    tick(now: number, boss: Position, stage: number, fighting: boolean, showingVictory: boolean,
+      stolen: number, counter: boolean, reduced: boolean) {
+      const hideForeground = fighting || showingVictory
+      if (foregroundHidden !== hideForeground) {
+        foregroundHidden = hideForeground
+        for (const { entity, text } of foreground) {
           if (text) {
-            if (fighting) TextShape.deleteFrom(entity)
+            if (hideForeground) TextShape.deleteFrom(entity)
             else TextShape.createOrReplace(entity, text)
-          } else VisibilityComponent.createOrReplace(entity, { visible: !fighting })
+          } else VisibilityComponent.createOrReplace(entity, { visible: !hideForeground })
         }
       }
+      if (now < nextAnimation) return
+      nextAnimation = now + FX.updateSeconds
       const nextPhase = fighting ? stage : 1
       if (phase !== nextPhase) {
         phase = nextPhase

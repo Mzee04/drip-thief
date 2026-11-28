@@ -11781,28 +11781,32 @@
         "754": {
           "json": {
             "tags": [
-              "catwalk-layout"
+              "catwalk-layout",
+              "catwalk-entrance"
             ]
           }
         },
         "755": {
           "json": {
             "tags": [
-              "catwalk-layout"
+              "catwalk-layout",
+              "catwalk-entrance"
             ]
           }
         },
         "756": {
           "json": {
             "tags": [
-              "catwalk-layout"
+              "catwalk-layout",
+              "catwalk-entrance"
             ]
           }
         },
         "757": {
           "json": {
             "tags": [
-              "catwalk-layout"
+              "catwalk-layout",
+              "catwalk-entrance"
             ]
           }
         },
@@ -11831,7 +11835,8 @@
         "761": {
           "json": {
             "tags": [
-              "catwalk-layout"
+              "catwalk-layout",
+              "catwalk-entrance"
             ]
           }
         },
@@ -12050,7 +12055,7 @@
             },
             "intensity": 20000,
             "range": 19,
-            "shadow": true,
+            "shadow": false,
             "type": {
               "$case": "spot",
               "spot": {
@@ -12070,7 +12075,7 @@
             },
             "intensity": 20000,
             "range": 19,
-            "shadow": true,
+            "shadow": false,
             "type": {
               "$case": "spot",
               "spot": {

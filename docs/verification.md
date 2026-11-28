@@ -21,7 +21,14 @@ The geometry figures come from the scene composite and runtime pools. The total 
 
 ## Test coverage
 
-- Automated tests exercise the three attack shapes, warning duration, single-hit and counter windows, phase changes, win, defeat, timeout and score.
+- Automated tests exercise the three attack shapes, warning duration, single-hit and counter windows, phase changes, win, defeat, timeout and score. Simulated clears with one or four eligible items and up to one missed counter take three to four minutes.
 - Outfit tests cover exact-item recovery, duplicate-hit prevention, hidden and protected wearables, zero to three eligible items, two independent local sessions, a fresh snapshot on replay and repeated restore.
 - Category lookup tests cover malformed JSON, timeout, validated catalog entries and the base-wearable fallback.
-- The original outfit-swap proof passed on the live World. Local Explorer checks covered the arena, starting a fight, attack warnings, clothing theft, a dodge exposing a tag, defeat restoration and retry. The HUD was inspected at two desktop window sizes.
+- The original outfit-swap proof passed on the live World. The full game was tested in local desktop Explorer with raw assets and landscape terrain disabled.
+
+## Release playtest
+
+- Collected all 24 tags across three phases in **3:13**, earning rank S. The entrance was out of view during the victory orbit, and the result showed the restored outfit. Selecting Play Again started a new fight with 24 tags. The replay advanced through attacks without a performance alert in that session. Frame times were not measured.
+- Mouse pickup reduced the tag count from 24 to 23 before the collider warning fix. After that fix, a local SDK check verified that pointer input consumed one tag per event over three reuse cycles. In Explorer, leaving while the Stylist wore a stolen item restored the player's original outfit on re-entry. The next fight allowed five pickups with E. A post-fix mouse retest in Explorer remains open.
+- The Explorer scene console showed zero errors after the price tag collider fix. New collider warnings did not appear after reloading and playing. The pinned SDK's React ECS wrapper still logs a `localeChanged` subscription deprecation during startup.
+- A second desktop instance reached the account screen. A fresh guest run and an isolation check with two signed-in Explorer clients are still pending. The zero-eligible-item and two-session logic pass in the automated suite.

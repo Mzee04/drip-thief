@@ -1,7 +1,7 @@
 import { AvatarShape, Transform, Tween, engine, type Entity } from '@dcl/sdk/ecs'
 import { Quaternion } from '@dcl/sdk/math'
 import { bossWearables, type Appearance } from '../avatar/outfit'
-import { ARENA, BATTLE, BOSS } from '../config'
+import { ARENA, BATTLE, BOSS, FX } from '../config'
 import { distanceXZ, type Position } from '../systems/collisions'
 import { createDizzyRing } from './abilities'
 
@@ -33,6 +33,7 @@ export function createStylistMotion(entity: Entity) {
   const homeRotation = { ...Transform.get(entity).rotation }
   const dizzy = createDizzyRing()
   let movingUntil = 0
+  let nextAnimation = 0
   let nextPose = BATTLE.tasteDelaySeconds
   let expression = 0
   let stunSince: number | undefined
@@ -64,7 +65,8 @@ export function createStylistMotion(entity: Entity) {
       dizzy.hide()
     },
     tick(now: number, target: Position, fighting: boolean) {
-      if (now < movingUntil) return
+      if (now < movingUntil || now < nextAnimation) return
+      nextAnimation = now + FX.updateSeconds
       if (Tween.has(entity)) Tween.deleteFrom(entity)
       const position = Transform.get(entity).position
       const delta = { x: target.x, y: position.y, z: target.z }

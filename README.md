@@ -6,7 +6,7 @@ Requires Decentraland desktop **0.199.0 or later**. The first outfit-swap proof 
 
 ## How to play
 
-1. Press **E** or select **START FIGHT**. You have five minutes to collect 12 price tags across three phases.
+1. Press **E** or select **START FIGHT**. You have five minutes to strip the Stylist of 24 price tags across three phases.
 2. Move with **WASD** and jump with **Space**. Jump over or move beyond the white Scissor Sweep, step out of the orange Runway Charge lane, and find an unmarked spot during Flash Photo.
 3. Dodge to expose cyan price tags. Aim and left-click a tag or press **E** to collect the closest one within reach. A linked tag returns that exact item. The bottom HUD shows which pieces are safe or stolen.
 4. Your outfit is restored before the result screen. Press **E** to replay. In combat, **Esc** frees the cursor so you can select **RESET FIGHT**. Reduced Effects is available before and after a round.
@@ -45,3 +45,7 @@ Run from the project root, then sign the upload in the browser with the account 
 ```sh
 npm run deploy -- --target-content https://worlds-content-server.decentraland.org
 ```
+
+## Licence
+
+DRIP THIEF’s original source, arena and audio are available under the [MIT licence](LICENSE). See [Credits](CREDITS.md) for Decentraland-rendered avatar and wearable assets.
