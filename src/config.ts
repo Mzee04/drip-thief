@@ -42,3 +42,9 @@ export const GAME = {
   rankSSeconds: 150,
   rankASeconds: 210,
 }
+
+export const ARENA = {
+  startTag: 'catwalk-start',
+  rackTag: 'crash-rack',
+  interactionDistance: 6,
+}

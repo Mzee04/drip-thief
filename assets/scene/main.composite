@@ -399,7 +399,117 @@
             "value": [
               {
                 "entity": 0,
-                "children": [],
+                "children": [
+                  513,
+                  600,
+                  601,
+                  602,
+                  603,
+                  604,
+                  605,
+                  606,
+                  607,
+                  608,
+                  609,
+                  610,
+                  611,
+                  612,
+                  613,
+                  614,
+                  615,
+                  616,
+                  617,
+                  618,
+                  619,
+                  620,
+                  621,
+                  622,
+                  623,
+                  624,
+                  625,
+                  626,
+                  627,
+                  628,
+                  629,
+                  630,
+                  631,
+                  632,
+                  633,
+                  634,
+                  635,
+                  636,
+                  637,
+                  638,
+                  639,
+                  640,
+                  641,
+                  642,
+                  643,
+                  644,
+                  645,
+                  646,
+                  647,
+                  648,
+                  649,
+                  650,
+                  651,
+                  652,
+                  653,
+                  654,
+                  655,
+                  656,
+                  657,
+                  658,
+                  659,
+                  660,
+                  661,
+                  662,
+                  663,
+                  664,
+                  665,
+                  666,
+                  667,
+                  668,
+                  669,
+                  670,
+                  671,
+                  672,
+                  673,
+                  674,
+                  675,
+                  676,
+                  677,
+                  678,
+                  679,
+                  680,
+                  681,
+                  682,
+                  683,
+                  684,
+                  685,
+                  686,
+                  687,
+                  688,
+                  689,
+                  690,
+                  691,
+                  692,
+                  693,
+                  694,
+                  695,
+                  696,
+                  697,
+                  698,
+                  699,
+                  700,
+                  701,
+                  702,
+                  703,
+                  704,
+                  705,
+                  706,
+                  707
+                ],
                 "open": true
               },
               {
@@ -411,15 +521,439 @@
                 "children": []
               },
               {
-                "entity": 512,
-                "children": []
-              },
-              {
                 "entity": 513,
                 "children": []
               },
               {
-                "entity": 514,
+                "entity": 600,
+                "children": []
+              },
+              {
+                "entity": 601,
+                "children": []
+              },
+              {
+                "entity": 602,
+                "children": []
+              },
+              {
+                "entity": 603,
+                "children": []
+              },
+              {
+                "entity": 604,
+                "children": []
+              },
+              {
+                "entity": 605,
+                "children": []
+              },
+              {
+                "entity": 606,
+                "children": []
+              },
+              {
+                "entity": 607,
+                "children": []
+              },
+              {
+                "entity": 608,
+                "children": []
+              },
+              {
+                "entity": 609,
+                "children": []
+              },
+              {
+                "entity": 610,
+                "children": []
+              },
+              {
+                "entity": 611,
+                "children": []
+              },
+              {
+                "entity": 612,
+                "children": []
+              },
+              {
+                "entity": 613,
+                "children": []
+              },
+              {
+                "entity": 614,
+                "children": []
+              },
+              {
+                "entity": 615,
+                "children": []
+              },
+              {
+                "entity": 616,
+                "children": []
+              },
+              {
+                "entity": 617,
+                "children": []
+              },
+              {
+                "entity": 618,
+                "children": []
+              },
+              {
+                "entity": 619,
+                "children": []
+              },
+              {
+                "entity": 620,
+                "children": []
+              },
+              {
+                "entity": 621,
+                "children": []
+              },
+              {
+                "entity": 622,
+                "children": []
+              },
+              {
+                "entity": 623,
+                "children": []
+              },
+              {
+                "entity": 624,
+                "children": []
+              },
+              {
+                "entity": 625,
+                "children": []
+              },
+              {
+                "entity": 626,
+                "children": []
+              },
+              {
+                "entity": 627,
+                "children": []
+              },
+              {
+                "entity": 628,
+                "children": []
+              },
+              {
+                "entity": 629,
+                "children": []
+              },
+              {
+                "entity": 630,
+                "children": []
+              },
+              {
+                "entity": 631,
+                "children": []
+              },
+              {
+                "entity": 632,
+                "children": []
+              },
+              {
+                "entity": 633,
+                "children": []
+              },
+              {
+                "entity": 634,
+                "children": []
+              },
+              {
+                "entity": 635,
+                "children": []
+              },
+              {
+                "entity": 636,
+                "children": []
+              },
+              {
+                "entity": 637,
+                "children": []
+              },
+              {
+                "entity": 638,
+                "children": []
+              },
+              {
+                "entity": 639,
+                "children": []
+              },
+              {
+                "entity": 640,
+                "children": []
+              },
+              {
+                "entity": 641,
+                "children": []
+              },
+              {
+                "entity": 642,
+                "children": []
+              },
+              {
+                "entity": 643,
+                "children": []
+              },
+              {
+                "entity": 644,
+                "children": []
+              },
+              {
+                "entity": 645,
+                "children": []
+              },
+              {
+                "entity": 646,
+                "children": []
+              },
+              {
+                "entity": 647,
+                "children": []
+              },
+              {
+                "entity": 648,
+                "children": []
+              },
+              {
+                "entity": 649,
+                "children": []
+              },
+              {
+                "entity": 650,
+                "children": []
+              },
+              {
+                "entity": 651,
+                "children": []
+              },
+              {
+                "entity": 652,
+                "children": []
+              },
+              {
+                "entity": 653,
+                "children": []
+              },
+              {
+                "entity": 654,
+                "children": []
+              },
+              {
+                "entity": 655,
+                "children": []
+              },
+              {
+                "entity": 656,
+                "children": []
+              },
+              {
+                "entity": 657,
+                "children": []
+              },
+              {
+                "entity": 658,
+                "children": []
+              },
+              {
+                "entity": 659,
+                "children": []
+              },
+              {
+                "entity": 660,
+                "children": []
+              },
+              {
+                "entity": 661,
+                "children": []
+              },
+              {
+                "entity": 662,
+                "children": []
+              },
+              {
+                "entity": 663,
+                "children": []
+              },
+              {
+                "entity": 664,
+                "children": []
+              },
+              {
+                "entity": 665,
+                "children": []
+              },
+              {
+                "entity": 666,
+                "children": []
+              },
+              {
+                "entity": 667,
+                "children": []
+              },
+              {
+                "entity": 668,
+                "children": []
+              },
+              {
+                "entity": 669,
+                "children": []
+              },
+              {
+                "entity": 670,
+                "children": []
+              },
+              {
+                "entity": 671,
+                "children": []
+              },
+              {
+                "entity": 672,
+                "children": []
+              },
+              {
+                "entity": 673,
+                "children": []
+              },
+              {
+                "entity": 674,
+                "children": []
+              },
+              {
+                "entity": 675,
+                "children": []
+              },
+              {
+                "entity": 676,
+                "children": []
+              },
+              {
+                "entity": 677,
+                "children": []
+              },
+              {
+                "entity": 678,
+                "children": []
+              },
+              {
+                "entity": 679,
+                "children": []
+              },
+              {
+                "entity": 680,
+                "children": []
+              },
+              {
+                "entity": 681,
+                "children": []
+              },
+              {
+                "entity": 682,
+                "children": []
+              },
+              {
+                "entity": 683,
+                "children": []
+              },
+              {
+                "entity": 684,
+                "children": []
+              },
+              {
+                "entity": 685,
+                "children": []
+              },
+              {
+                "entity": 686,
+                "children": []
+              },
+              {
+                "entity": 687,
+                "children": []
+              },
+              {
+                "entity": 688,
+                "children": []
+              },
+              {
+                "entity": 689,
+                "children": []
+              },
+              {
+                "entity": 690,
+                "children": []
+              },
+              {
+                "entity": 691,
+                "children": []
+              },
+              {
+                "entity": 692,
+                "children": []
+              },
+              {
+                "entity": 693,
+                "children": []
+              },
+              {
+                "entity": 694,
+                "children": []
+              },
+              {
+                "entity": 695,
+                "children": []
+              },
+              {
+                "entity": 696,
+                "children": []
+              },
+              {
+                "entity": 697,
+                "children": []
+              },
+              {
+                "entity": 698,
+                "children": []
+              },
+              {
+                "entity": 699,
+                "children": []
+              },
+              {
+                "entity": 700,
+                "children": []
+              },
+              {
+                "entity": 701,
+                "children": []
+              },
+              {
+                "entity": 702,
+                "children": []
+              },
+              {
+                "entity": 703,
+                "children": []
+              },
+              {
+                "entity": 704,
+                "children": []
+              },
+              {
+                "entity": 705,
+                "children": []
+              },
+              {
+                "entity": 706,
+                "children": []
+              },
+              {
+                "entity": 707,
                 "children": []
               }
             ]
@@ -430,19 +964,549 @@
     {
       "name": "core-schema::Name",
       "data": {
-        "512": {
-          "json": {
-            "value": "Proof ground"
-          }
-        },
         "513": {
           "json": {
             "value": "Stylist"
           }
         },
-        "514": {
+        "600": {
           "json": {
-            "value": "Desktop requirement"
+            "value": "Parcel floor"
+          }
+        },
+        "601": {
+          "json": {
+            "value": "West dodge lane"
+          }
+        },
+        "602": {
+          "json": {
+            "value": "East dodge lane"
+          }
+        },
+        "603": {
+          "json": {
+            "value": "Runway"
+          }
+        },
+        "604": {
+          "json": {
+            "value": "Runway light rail"
+          }
+        },
+        "605": {
+          "json": {
+            "value": "Runway light rail"
+          }
+        },
+        "606": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "607": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "608": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "609": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "610": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "611": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "612": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "613": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "614": {
+          "json": {
+            "value": "Runway stitch"
+          }
+        },
+        "615": {
+          "json": {
+            "value": "Audience riser"
+          }
+        },
+        "616": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "617": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "618": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "619": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "620": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "621": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "622": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "623": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "624": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "625": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "626": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "627": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "628": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "629": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "630": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "631": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "632": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "633": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "634": {
+          "json": {
+            "value": "Audience riser"
+          }
+        },
+        "635": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "636": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "637": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "638": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "639": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "640": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "641": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "642": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "643": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "644": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "645": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "646": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "647": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "648": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "649": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "650": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "651": {
+          "json": {
+            "value": "Audience silhouette"
+          }
+        },
+        "652": {
+          "json": {
+            "value": "Audience head"
+          }
+        },
+        "653": {
+          "json": {
+            "value": "Left border pillar"
+          }
+        },
+        "654": {
+          "json": {
+            "value": "Left pillar tube"
+          }
+        },
+        "655": {
+          "json": {
+            "value": "Left border pillar"
+          }
+        },
+        "656": {
+          "json": {
+            "value": "Left pillar tube"
+          }
+        },
+        "657": {
+          "json": {
+            "value": "Left border pillar"
+          }
+        },
+        "658": {
+          "json": {
+            "value": "Left pillar tube"
+          }
+        },
+        "659": {
+          "json": {
+            "value": "Left border pillar"
+          }
+        },
+        "660": {
+          "json": {
+            "value": "Left pillar tube"
+          }
+        },
+        "661": {
+          "json": {
+            "value": "Right border pillar"
+          }
+        },
+        "662": {
+          "json": {
+            "value": "Right pillar tube"
+          }
+        },
+        "663": {
+          "json": {
+            "value": "Right border pillar"
+          }
+        },
+        "664": {
+          "json": {
+            "value": "Right pillar tube"
+          }
+        },
+        "665": {
+          "json": {
+            "value": "Right border pillar"
+          }
+        },
+        "666": {
+          "json": {
+            "value": "Right pillar tube"
+          }
+        },
+        "667": {
+          "json": {
+            "value": "Right border pillar"
+          }
+        },
+        "668": {
+          "json": {
+            "value": "Right pillar tube"
+          }
+        },
+        "669": {
+          "json": {
+            "value": "Crash rack crossbar"
+          }
+        },
+        "670": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "671": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "672": {
+          "json": {
+            "value": "Crash rack crossbar"
+          }
+        },
+        "673": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "674": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "675": {
+          "json": {
+            "value": "Crash rack crossbar"
+          }
+        },
+        "676": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "677": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "678": {
+          "json": {
+            "value": "Crash rack crossbar"
+          }
+        },
+        "679": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "680": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "681": {
+          "json": {
+            "value": "Crash rack crossbar"
+          }
+        },
+        "682": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "683": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "684": {
+          "json": {
+            "value": "Crash rack crossbar"
+          }
+        },
+        "685": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "686": {
+          "json": {
+            "value": "Crash rack upright"
+          }
+        },
+        "687": {
+          "json": {
+            "value": "Throne dais"
+          }
+        },
+        "688": {
+          "json": {
+            "value": "Throne back"
+          }
+        },
+        "689": {
+          "json": {
+            "value": "Throne inset"
+          }
+        },
+        "690": {
+          "json": {
+            "value": "Throne side light"
+          }
+        },
+        "691": {
+          "json": {
+            "value": "Throne side light"
+          }
+        },
+        "692": {
+          "json": {
+            "value": "Entrance arch left"
+          }
+        },
+        "693": {
+          "json": {
+            "value": "Entrance arch right"
+          }
+        },
+        "694": {
+          "json": {
+            "value": "Entrance header"
+          }
+        },
+        "695": {
+          "json": {
+            "value": "Entrance trim"
+          }
+        },
+        "696": {
+          "json": {
+            "value": "Start pad"
+          }
+        },
+        "697": {
+          "json": {
+            "value": "Start pad stripe"
+          }
+        },
+        "698": {
+          "json": {
+            "value": "Start pad marker"
+          }
+        },
+        "699": {
+          "json": {
+            "value": "Title"
+          }
+        },
+        "700": {
+          "json": {
+            "value": "Tutorial billboard"
+          }
+        },
+        "701": {
+          "json": {
+            "value": "Tutorial sidebar"
+          }
+        },
+        "702": {
+          "json": {
+            "value": "Runway instructions"
+          }
+        },
+        "703": {
+          "json": {
+            "value": "Desktop compatibility"
+          }
+        },
+        "704": {
+          "json": {
+            "value": "Victory podium"
+          }
+        },
+        "705": {
+          "json": {
+            "value": "Podium rim"
+          }
+        },
+        "706": {
+          "json": {
+            "value": "Runway key light"
+          }
+        },
+        "707": {
+          "json": {
+            "value": "Throne key light"
           }
         }
       },
@@ -460,33 +1524,13 @@
     {
       "name": "core::Transform",
       "data": {
-        "512": {
-          "json": {
-            "position": {
-              "x": 16,
-              "y": 0.02,
-              "z": 8
-            },
-            "scale": {
-              "x": 12,
-              "y": 14,
-              "z": 1
-            },
-            "rotation": {
-              "x": -0.7071067811865476,
-              "y": 0,
-              "z": 0,
-              "w": 0.7071067811865476
-            },
-            "parent": 0
-          }
-        },
         "513": {
           "json": {
+            "parent": 0,
             "position": {
               "x": 16,
-              "y": 0,
-              "z": 10
+              "y": 0.57,
+              "z": 26
             },
             "scale": {
               "x": 3,
@@ -497,17 +1541,2075 @@
               "x": 0,
               "y": 1,
               "z": 0,
-              "w": 0
-            },
-            "parent": 0
+              "w": 6.123233995736766e-17
+            }
           }
         },
-        "514": {
+        "600": {
           "json": {
+            "parent": 0,
             "position": {
-              "x": 19,
-              "y": 2,
+              "x": 16,
+              "y": 0.04,
+              "z": 16
+            },
+            "scale": {
+              "x": 31.9,
+              "y": 0.08,
+              "z": 31.9
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "601": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 8.5,
+              "y": 0.081,
+              "z": 16
+            },
+            "scale": {
+              "x": 7.7,
+              "y": 0.02,
+              "z": 25.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "602": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 23.5,
+              "y": 0.081,
+              "z": 16
+            },
+            "scale": {
+              "x": 7.7,
+              "y": 0.02,
+              "z": 25.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "603": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.1,
+              "z": 16
+            },
+            "scale": {
+              "x": 6.7,
+              "y": 0.04,
+              "z": 31.4
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "604": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 12.55,
+              "y": 0.131,
+              "z": 16
+            },
+            "scale": {
+              "x": 0.085,
+              "y": 0.025,
+              "z": 31.3
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "605": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 19.45,
+              "y": 0.131,
+              "z": 16
+            },
+            "scale": {
+              "x": 0.085,
+              "y": 0.025,
+              "z": 31.3
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "606": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 7
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "607": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 9
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "608": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 11
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "609": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 13
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "610": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 15
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "611": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 17
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "612": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 19
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "613": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 21
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "614": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.135,
+              "z": 23
+            },
+            "scale": {
+              "x": 0.045,
+              "y": 0.014,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "615": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.3,
+              "y": 0.31,
+              "z": 16
+            },
+            "scale": {
+              "x": 4.4,
+              "y": 0.44,
+              "z": 25.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "616": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.08,
+              "z": 6.8
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "617": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.75,
+              "z": 6.8
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "618": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.82,
+              "y": 1.125,
+              "z": 9.05
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.16504760586067763,
+              "z": 0,
+              "w": 0.9862856015372314
+            }
+          }
+        },
+        "619": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.82,
+              "y": 1.84,
+              "z": 9.05
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "620": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.1700000000000002,
+              "z": 11.3
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.32556815445715664,
+              "z": 0,
+              "w": 0.9455185755993168
+            }
+          }
+        },
+        "621": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.93,
+              "z": 11.3
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "622": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.82,
+              "y": 1.08,
+              "z": 13.55
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "623": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.82,
+              "y": 1.75,
+              "z": 13.55
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "624": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.125,
+              "z": 15.8
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.16504760586067763,
+              "z": 0,
+              "w": 0.9862856015372314
+            }
+          }
+        },
+        "625": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.84,
+              "z": 15.8
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "626": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.82,
+              "y": 1.1700000000000002,
+              "z": 18.05
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.32556815445715664,
+              "z": 0,
+              "w": 0.9455185755993168
+            }
+          }
+        },
+        "627": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.82,
+              "y": 1.93,
+              "z": 18.05
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "628": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.08,
+              "z": 20.3
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "629": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.75,
+              "z": 20.3
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "630": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.82,
+              "y": 1.125,
+              "z": 22.55
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.16504760586067763,
+              "z": 0,
+              "w": 0.9862856015372314
+            }
+          }
+        },
+        "631": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.82,
+              "y": 1.84,
+              "z": 22.55
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "632": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.1700000000000002,
+              "z": 24.8
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.32556815445715664,
+              "z": 0,
+              "w": 0.9455185755993168
+            }
+          }
+        },
+        "633": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 1.9599999999999997,
+              "y": 1.93,
+              "z": 24.8
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "634": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.7,
+              "y": 0.31,
+              "z": 16
+            },
+            "scale": {
+              "x": 4.4,
+              "y": 0.44,
+              "z": 25.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "635": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.08,
+              "z": 6.8
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "636": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.75,
+              "z": 6.8
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "637": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 30.22,
+              "y": 1.125,
+              "z": 9.05
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.16504760586067763,
+              "z": 0,
+              "w": 0.9862856015372314
+            }
+          }
+        },
+        "638": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 30.22,
+              "y": 1.84,
+              "z": 9.05
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "639": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.1700000000000002,
+              "z": 11.3
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.32556815445715664,
+              "z": 0,
+              "w": 0.9455185755993168
+            }
+          }
+        },
+        "640": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.93,
+              "z": 11.3
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "641": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 30.22,
+              "y": 1.08,
+              "z": 13.55
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "642": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 30.22,
+              "y": 1.75,
+              "z": 13.55
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "643": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.125,
+              "z": 15.8
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.16504760586067763,
+              "z": 0,
+              "w": 0.9862856015372314
+            }
+          }
+        },
+        "644": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.84,
+              "z": 15.8
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "645": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 30.22,
+              "y": 1.1700000000000002,
+              "z": 18.05
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.32556815445715664,
+              "z": 0,
+              "w": 0.9455185755993168
+            }
+          }
+        },
+        "646": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 30.22,
+              "y": 1.93,
+              "z": 18.05
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "647": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.08,
+              "z": 20.3
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "648": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.75,
+              "z": 20.3
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "649": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 30.22,
+              "y": 1.125,
+              "z": 22.55
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.16504760586067763,
+              "z": 0,
+              "w": 0.9862856015372314
+            }
+          }
+        },
+        "650": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 30.22,
+              "y": 1.84,
+              "z": 22.55
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "651": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.1700000000000002,
+              "z": 24.8
+            },
+            "scale": {
+              "x": 0.39,
+              "y": 1.05,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.32556815445715664,
+              "z": 0,
+              "w": 0.9455185755993168
+            }
+          }
+        },
+        "652": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.36,
+              "y": 1.93,
+              "z": 24.8
+            },
+            "scale": {
+              "x": 0.29,
+              "y": 0.31,
+              "z": 0.29
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "653": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.1,
+              "y": 2.1,
+              "z": 3.7
+            },
+            "scale": {
+              "x": 0.66,
+              "y": 4.2,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "654": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.46,
+              "y": 2.37,
+              "z": 3.7
+            },
+            "scale": {
+              "x": 0.07,
+              "y": 3.05,
+              "z": 0.18
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "655": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.1,
+              "y": 2.1,
               "z": 10
+            },
+            "scale": {
+              "x": 0.66,
+              "y": 4.2,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "656": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.46,
+              "y": 2.37,
+              "z": 10
+            },
+            "scale": {
+              "x": 0.07,
+              "y": 3.05,
+              "z": 0.18
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "657": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.1,
+              "y": 2.1,
+              "z": 22
+            },
+            "scale": {
+              "x": 0.66,
+              "y": 4.2,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "658": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.46,
+              "y": 2.37,
+              "z": 22
+            },
+            "scale": {
+              "x": 0.07,
+              "y": 3.05,
+              "z": 0.18
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "659": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.1,
+              "y": 2.1,
+              "z": 28.3
+            },
+            "scale": {
+              "x": 0.66,
+              "y": 4.2,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "660": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 2.46,
+              "y": 2.37,
+              "z": 28.3
+            },
+            "scale": {
+              "x": 0.07,
+              "y": 3.05,
+              "z": 0.18
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "661": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.9,
+              "y": 2.1,
+              "z": 3.7
+            },
+            "scale": {
+              "x": 0.66,
+              "y": 4.2,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "662": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.54,
+              "y": 2.37,
+              "z": 3.7
+            },
+            "scale": {
+              "x": 0.07,
+              "y": 3.05,
+              "z": 0.18
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "663": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.9,
+              "y": 2.1,
+              "z": 10
+            },
+            "scale": {
+              "x": 0.66,
+              "y": 4.2,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "664": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.54,
+              "y": 2.37,
+              "z": 10
+            },
+            "scale": {
+              "x": 0.07,
+              "y": 3.05,
+              "z": 0.18
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "665": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.9,
+              "y": 2.1,
+              "z": 22
+            },
+            "scale": {
+              "x": 0.66,
+              "y": 4.2,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "666": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.54,
+              "y": 2.37,
+              "z": 22
+            },
+            "scale": {
+              "x": 0.07,
+              "y": 3.05,
+              "z": 0.18
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "667": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.9,
+              "y": 2.1,
+              "z": 28.3
+            },
+            "scale": {
+              "x": 0.66,
+              "y": 4.2,
+              "z": 0.66
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "668": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 29.54,
+              "y": 2.37,
+              "z": 28.3
+            },
+            "scale": {
+              "x": 0.07,
+              "y": 3.05,
+              "z": 0.18
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "669": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 4,
+              "y": 2.26,
+              "z": 16
+            },
+            "scale": {
+              "x": 2.25,
+              "y": 0.13,
+              "z": 0.16
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.7071067811865475,
+              "z": 0,
+              "w": 0.7071067811865476
+            }
+          }
+        },
+        "670": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 4,
+              "y": 1.16,
+              "z": 15
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "671": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 4,
+              "y": 1.16,
+              "z": 17
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "672": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 28,
+              "y": 2.26,
+              "z": 16
+            },
+            "scale": {
+              "x": 2.25,
+              "y": 0.13,
+              "z": 0.16
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0.7071067811865475,
+              "z": 0,
+              "w": 0.7071067811865476
+            }
+          }
+        },
+        "673": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 28,
+              "y": 1.16,
+              "z": 15
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "674": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 28,
+              "y": 1.16,
+              "z": 17
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "675": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 9,
+              "y": 2.26,
+              "z": 28
+            },
+            "scale": {
+              "x": 2.25,
+              "y": 0.13,
+              "z": 0.16
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "676": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 8,
+              "y": 1.16,
+              "z": 28
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "677": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 10,
+              "y": 1.16,
+              "z": 28
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "678": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 23,
+              "y": 2.26,
+              "z": 28
+            },
+            "scale": {
+              "x": 2.25,
+              "y": 0.13,
+              "z": 0.16
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "679": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 22,
+              "y": 1.16,
+              "z": 28
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "680": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 24,
+              "y": 1.16,
+              "z": 28
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "681": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 8,
+              "y": 2.26,
+              "z": 3.5
+            },
+            "scale": {
+              "x": 2.25,
+              "y": 0.13,
+              "z": 0.16
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "682": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 7,
+              "y": 1.16,
+              "z": 3.5
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "683": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 9,
+              "y": 1.16,
+              "z": 3.5
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "684": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 24,
+              "y": 2.26,
+              "z": 3.5
+            },
+            "scale": {
+              "x": 2.25,
+              "y": 0.13,
+              "z": 0.16
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "685": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 23,
+              "y": 1.16,
+              "z": 3.5
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "686": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 25,
+              "y": 1.16,
+              "z": 3.5
+            },
+            "scale": {
+              "x": 0.14,
+              "y": 2.3,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "687": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.29,
+              "z": 26.9
+            },
+            "scale": {
+              "x": 7.8,
+              "y": 0.56,
+              "z": 5.9
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "688": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 3.86,
+              "z": 29.95
+            },
+            "scale": {
+              "x": 7.25,
+              "y": 7.15,
+              "z": 0.36
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "689": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 4,
+              "z": 29.73
+            },
+            "scale": {
+              "x": 5.7,
+              "y": 5.25,
+              "z": 0.08
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "690": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 12.65,
+              "y": 4.02,
+              "z": 29.65
+            },
+            "scale": {
+              "x": 0.12,
+              "y": 5.95,
+              "z": 0.09
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "691": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 19.35,
+              "y": 4.02,
+              "z": 29.65
+            },
+            "scale": {
+              "x": 0.12,
+              "y": 5.95,
+              "z": 0.09
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "692": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 10.82,
+              "y": 2.46,
+              "z": 3
+            },
+            "scale": {
+              "x": 0.52,
+              "y": 4.9,
+              "z": 3.4
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "693": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 21.18,
+              "y": 2.46,
+              "z": 3
+            },
+            "scale": {
+              "x": 0.52,
+              "y": 4.9,
+              "z": 3.4
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "694": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 4.92,
+              "z": 3
+            },
+            "scale": {
+              "x": 10.9,
+              "y": 0.64,
+              "z": 3.4
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "695": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 4.64,
+              "z": 4.73
+            },
+            "scale": {
+              "x": 10.2,
+              "y": 0.09,
+              "z": 0.1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "696": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.125,
+              "z": 5.65
+            },
+            "scale": {
+              "x": 2.8,
+              "y": 0.06,
+              "z": 1.7
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "697": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.169,
+              "z": 4.86
+            },
+            "scale": {
+              "x": 2.65,
+              "y": 0.02,
+              "z": 0.08
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "698": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 0.5,
+              "z": 5.08
             },
             "scale": {
               "x": 1,
@@ -519,8 +3621,196 @@
               "y": 0,
               "z": 0,
               "w": 1
+            }
+          }
+        },
+        "699": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 16,
+              "y": 5.3,
+              "z": 4.8
             },
-            "parent": 0
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "700": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 9.6,
+              "y": 2.45,
+              "z": 11.4
+            },
+            "scale": {
+              "x": 6.1,
+              "y": 2.65,
+              "z": 0.28
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "701": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 6.6,
+              "y": 2.45,
+              "z": 11.23
+            },
+            "scale": {
+              "x": 0.09,
+              "y": 2.47,
+              "z": 0.08
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "702": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 9.6,
+              "y": 2.58,
+              "z": 11.24
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "703": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 9.6,
+              "y": 1.53,
+              "z": 11.24
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "704": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 24.45,
+              "y": 0.235,
+              "z": 6.95
+            },
+            "scale": {
+              "x": 2.85,
+              "y": 0.44,
+              "z": 2.85
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "705": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 24.45,
+              "y": 0.45,
+              "z": 6.95
+            },
+            "scale": {
+              "x": 2.95,
+              "y": 0.055,
+              "z": 2.95
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            }
+          }
+        },
+        "706": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 13,
+              "y": 8.4,
+              "z": 11.5
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.7071067811865476,
+              "y": 0,
+              "z": 0,
+              "w": 0.7071067811865476
+            }
+          }
+        },
+        "707": {
+          "json": {
+            "parent": 0,
+            "position": {
+              "x": 18,
+              "y": 8.4,
+              "z": 24
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.7071067811865476,
+              "y": 0,
+              "z": 0,
+              "w": 0.7071067811865476
+            }
           }
         }
       }
@@ -528,12 +3818,1042 @@
     {
       "name": "core::MeshRenderer",
       "data": {
-        "512": {
+        "600": {
           "json": {
             "mesh": {
-              "$case": "plane",
-              "plane": {
+              "$case": "box",
+              "box": {
                 "uvs": []
+              }
+            }
+          }
+        },
+        "601": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "602": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "603": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "604": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "605": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "606": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "607": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "608": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "609": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "610": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "611": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "612": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "613": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "614": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "615": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "616": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "617": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "618": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "619": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "620": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "621": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "622": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "623": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "624": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "625": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "626": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "627": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "628": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "629": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "630": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "631": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "632": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "633": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "634": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "635": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "636": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "637": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "638": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "639": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "640": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "641": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "642": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "643": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "644": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "645": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "646": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "647": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "648": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "649": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "650": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "651": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "652": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "653": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "654": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "655": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "656": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "657": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "658": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "659": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "660": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "661": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "662": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "663": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "664": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "665": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "666": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "667": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "668": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "669": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "670": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "671": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "672": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "673": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "674": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "675": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "676": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "677": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "678": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "679": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "680": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "681": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "682": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "683": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "684": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "685": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "686": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "687": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "688": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "689": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "690": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "691": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "692": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "693": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "694": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "695": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "696": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "697": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "700": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "701": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            }
+          }
+        },
+        "704": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
+              }
+            }
+          }
+        },
+        "705": {
+          "json": {
+            "mesh": {
+              "$case": "cylinder",
+              "cylinder": {
+                "radiusTop": 0.5,
+                "radiusBottom": 0.5
               }
             }
           }
@@ -543,19 +4863,1928 @@
     {
       "name": "core::Material",
       "data": {
-        "512": {
+        "600": {
           "json": {
             "material": {
               "$case": "pbr",
               "pbr": {
                 "albedoColor": {
-                  "r": 0.22,
-                  "g": 0.19,
-                  "b": 0.25,
+                  "r": 0.06274509803921569,
+                  "g": 0.043137254901960784,
+                  "b": 0.09803921568627451,
                   "a": 1
                 },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "601": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.10980392156862745,
+                  "b": 0.22745098039215686,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "602": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.10980392156862745,
+                  "b": 0.22745098039215686,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "603": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.2196078431372549,
+                  "g": 0.1568627450980392,
+                  "b": 0.30980392156862746,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "604": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.5450980392156862,
+                  "g": 0.3607843137254902,
+                  "b": 0.9647058823529412,
+                  "a": 1
+                },
+                "roughness": 0.82,
                 "metallic": 0,
-                "roughness": 1
+                "emissiveColor": {
+                  "r": 0.5450980392156862,
+                  "g": 0.3607843137254902,
+                  "b": 0.9647058823529412
+                },
+                "emissiveIntensity": 1.2
+              }
+            }
+          }
+        },
+        "605": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.5450980392156862,
+                  "g": 0.3607843137254902,
+                  "b": 0.9647058823529412,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.5450980392156862,
+                  "g": 0.3607843137254902,
+                  "b": 0.9647058823529412
+                },
+                "emissiveIntensity": 1.2
+              }
+            }
+          }
+        },
+        "606": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "607": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "608": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "609": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "610": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "611": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "612": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "613": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "614": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.9607843137254902,
+                  "g": 0.9411764705882353,
+                  "b": 1
+                },
+                "emissiveIntensity": 0.45
+              }
+            }
+          }
+        },
+        "615": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.16862745098039217,
+                  "g": 0.11764705882352941,
+                  "b": 0.23921568627450981,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "616": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "617": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "618": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "619": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "620": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "621": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "622": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "623": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "624": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "625": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "626": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "627": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "628": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "629": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "630": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "631": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "632": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "633": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "634": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.16862745098039217,
+                  "g": 0.11764705882352941,
+                  "b": 0.23921568627450981,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "635": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "636": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "637": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "638": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "639": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "640": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "641": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "642": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "643": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "644": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "645": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "646": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "647": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "648": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "649": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "650": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "651": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.06274509803921569,
+                  "g": 0.054901960784313725,
+                  "b": 0.11372549019607843,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "652": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.12941176470588237,
+                  "g": 0.0784313725490196,
+                  "b": 0.18823529411764706,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "653": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.09803921568627451,
+                  "b": 0.21176470588235294,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "654": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.6
+              }
+            }
+          }
+        },
+        "655": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.09803921568627451,
+                  "b": 0.21176470588235294,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "656": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.6
+              }
+            }
+          }
+        },
+        "657": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.09803921568627451,
+                  "b": 0.21176470588235294,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "658": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.6
+              }
+            }
+          }
+        },
+        "659": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.09803921568627451,
+                  "b": 0.21176470588235294,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "660": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.6
+              }
+            }
+          }
+        },
+        "661": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.09803921568627451,
+                  "b": 0.21176470588235294,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "662": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.6
+              }
+            }
+          }
+        },
+        "663": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.09803921568627451,
+                  "b": 0.21176470588235294,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "664": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.6
+              }
+            }
+          }
+        },
+        "665": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.09803921568627451,
+                  "b": 0.21176470588235294,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "666": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.6
+              }
+            }
+          }
+        },
+        "667": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1450980392156863,
+                  "g": 0.09803921568627451,
+                  "b": 0.21176470588235294,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "668": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.6
+              }
+            }
+          }
+        },
+        "669": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4
+                },
+                "emissiveIntensity": 0.32
+              }
+            }
+          }
+        },
+        "670": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "671": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "672": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4
+                },
+                "emissiveIntensity": 0.32
+              }
+            }
+          }
+        },
+        "673": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "674": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "675": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4
+                },
+                "emissiveIntensity": 0.32
+              }
+            }
+          }
+        },
+        "676": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "677": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "678": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4
+                },
+                "emissiveIntensity": 0.32
+              }
+            }
+          }
+        },
+        "679": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "680": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "681": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4
+                },
+                "emissiveIntensity": 0.32
+              }
+            }
+          }
+        },
+        "682": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "683": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "684": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4
+                },
+                "emissiveIntensity": 0.32
+              }
+            }
+          }
+        },
+        "685": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "686": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.6901960784313725,
+                  "g": 0.5411764705882353,
+                  "b": 0.34509803921568627,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "687": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.3215686274509804,
+                  "g": 0.19215686274509805,
+                  "b": 0.3764705882352941,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "688": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.1568627450980392,
+                  "g": 0.10588235294117647,
+                  "b": 0.23921568627450981,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "689": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.25098039215686274,
+                  "g": 0.16470588235294117,
+                  "b": 0.3333333333333333,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "690": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.7
+              }
+            }
+          }
+        },
+        "691": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.17647058823529413,
+                  "b": 0.5843137254901961
+                },
+                "emissiveIntensity": 1.7
+              }
+            }
+          }
+        },
+        "692": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.18823529411764706,
+                  "g": 0.12941176470588237,
+                  "b": 0.25098039215686274,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "693": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.18823529411764706,
+                  "g": 0.12941176470588237,
+                  "b": 0.25098039215686274,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "694": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.18823529411764706,
+                  "g": 0.12941176470588237,
+                  "b": 0.25098039215686274,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "695": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.5450980392156862,
+                  "g": 0.3607843137254902,
+                  "b": 0.9647058823529412,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.5450980392156862,
+                  "g": 0.3607843137254902,
+                  "b": 0.9647058823529412
+                },
+                "emissiveIntensity": 1.18
+              }
+            }
+          }
+        },
+        "696": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.023529411764705882,
+                  "g": 0.45098039215686275,
+                  "b": 0.5058823529411764,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.023529411764705882,
+                  "g": 0.45098039215686275,
+                  "b": 0.5058823529411764
+                },
+                "emissiveIntensity": 0.6
+              }
+            }
+          }
+        },
+        "697": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0,
+                  "g": 0.8980392156862745,
+                  "b": 1,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0,
+                  "g": 0.8980392156862745,
+                  "b": 1
+                },
+                "emissiveIntensity": 1
+              }
+            }
+          }
+        },
+        "700": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.13333333333333333,
+                  "g": 0.09411764705882353,
+                  "b": 0.17647058823529413,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "701": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.5450980392156862,
+                  "g": 0.3607843137254902,
+                  "b": 0.9647058823529412,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 0.5450980392156862,
+                  "g": 0.3607843137254902,
+                  "b": 0.9647058823529412
+                },
+                "emissiveIntensity": 1
+              }
+            }
+          }
+        },
+        "704": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 0.27058823529411763,
+                  "g": 0.1803921568627451,
+                  "b": 0.2627450980392157,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0
+              }
+            }
+          }
+        },
+        "705": {
+          "json": {
+            "material": {
+              "$case": "pbr",
+              "pbr": {
+                "albedoColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4,
+                  "a": 1
+                },
+                "roughness": 0.82,
+                "metallic": 0,
+                "emissiveColor": {
+                  "r": 1,
+                  "g": 0.8196078431372549,
+                  "b": 0.4
+                },
+                "emissiveIntensity": 0.35
               }
             }
           }
@@ -569,15 +6798,81 @@
         "properties": {
           "tags": {
             "type": "array",
-            "items": { "type": "string", "serializationType": "utf8-string" },
+            "items": {
+              "type": "string",
+              "serializationType": "utf8-string"
+            },
             "serializationType": "array"
           }
         },
         "serializationType": "map"
       },
       "data": {
-        "0": { "json": { "tags": ["drip-thief-stylist"] } },
-        "513": { "json": { "tags": ["drip-thief-stylist"] } }
+        "0": {
+          "json": {
+            "tags": [
+              "drip-thief-stylist",
+              "catwalk-start",
+              "crash-rack"
+            ]
+          }
+        },
+        "513": {
+          "json": {
+            "tags": [
+              "drip-thief-stylist"
+            ]
+          }
+        },
+        "669": {
+          "json": {
+            "tags": [
+              "crash-rack"
+            ]
+          }
+        },
+        "672": {
+          "json": {
+            "tags": [
+              "crash-rack"
+            ]
+          }
+        },
+        "675": {
+          "json": {
+            "tags": [
+              "crash-rack"
+            ]
+          }
+        },
+        "678": {
+          "json": {
+            "tags": [
+              "crash-rack"
+            ]
+          }
+        },
+        "681": {
+          "json": {
+            "tags": [
+              "crash-rack"
+            ]
+          }
+        },
+        "684": {
+          "json": {
+            "tags": [
+              "crash-rack"
+            ]
+          }
+        },
+        "696": {
+          "json": {
+            "tags": [
+              "catwalk-start"
+            ]
+          }
+        }
       }
     },
     {
@@ -604,15 +6899,162 @@
     {
       "name": "core::TextShape",
       "data": {
-        "514": {
+        "698": {
           "json": {
-            "text": "Requires the latest\nDecentraland desktop app",
-            "fontSize": 3,
+            "text": "START",
+            "fontSize": 2.6,
             "textColor": {
-              "r": 1,
-              "g": 1,
+              "r": 0,
+              "g": 0.8980392156862745,
               "b": 1,
               "a": 1
+            },
+            "outlineWidth": 0.12,
+            "outlineColor": {
+              "r": 0.04,
+              "g": 0.02,
+              "b": 0.07,
+              "a": 1
+            }
+          }
+        },
+        "699": {
+          "json": {
+            "text": "DRIP THIEF",
+            "fontSize": 4.5,
+            "textColor": {
+              "r": 0.9607843137254902,
+              "g": 0.9411764705882353,
+              "b": 1,
+              "a": 1
+            },
+            "outlineWidth": 0.12,
+            "outlineColor": {
+              "r": 0.04,
+              "g": 0.02,
+              "b": 0.07,
+              "a": 1
+            }
+          }
+        },
+        "702": {
+          "json": {
+            "text": "THE STYLIST WANTS YOUR OUTFIT\n\nDODGE  ·  CLICK PRICE TAGS\nWASD MOVE  ·  SPACE JUMP",
+            "fontSize": 2.08,
+            "textColor": {
+              "r": 0.9607843137254902,
+              "g": 0.9411764705882353,
+              "b": 1,
+              "a": 1
+            },
+            "outlineWidth": 0.12,
+            "outlineColor": {
+              "r": 0.04,
+              "g": 0.02,
+              "b": 0.07,
+              "a": 1
+            }
+          }
+        },
+        "703": {
+          "json": {
+            "text": "DESKTOP 0.199.0 OR LATER",
+            "fontSize": 1.52,
+            "textColor": {
+              "r": 0,
+              "g": 0.8980392156862745,
+              "b": 1,
+              "a": 1
+            },
+            "outlineWidth": 0.12,
+            "outlineColor": {
+              "r": 0.04,
+              "g": 0.02,
+              "b": 0.07,
+              "a": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "core::MeshCollider",
+      "data": {
+        "600": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            },
+            "collisionMask": 2
+          }
+        },
+        "603": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            },
+            "collisionMask": 2
+          }
+        },
+        "696": {
+          "json": {
+            "mesh": {
+              "$case": "box",
+              "box": {
+                "uvs": []
+              }
+            },
+            "collisionMask": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "core::LightSource",
+      "data": {
+        "706": {
+          "json": {
+            "active": true,
+            "color": {
+              "r": 0.9607843137254902,
+              "g": 0.9411764705882353,
+              "b": 1
+            },
+            "intensity": 20000,
+            "range": 19,
+            "shadow": true,
+            "type": {
+              "$case": "spot",
+              "spot": {
+                "innerAngle": 25,
+                "outerAngle": 52
+              }
+            }
+          }
+        },
+        "707": {
+          "json": {
+            "active": true,
+            "color": {
+              "r": 1,
+              "g": 0.8509803921568627,
+              "b": 0.9333333333333333
+            },
+            "intensity": 20000,
+            "range": 19,
+            "shadow": true,
+            "type": {
+              "$case": "spot",
+              "spot": {
+                "innerAngle": 25,
+                "outerAngle": 52
+              }
             }
           }
         }

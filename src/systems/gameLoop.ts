@@ -1,10 +1,10 @@
-import { engine } from '@dcl/sdk/ecs'
+import { engine, pointerEventsSystem } from '@dcl/sdk/ecs'
 import { getExplorerInformation, getRealm } from '~system/Runtime'
 import { createCatalog } from '../avatar/catalog'
 import { readLocalProfile } from '../avatar/profile'
 import { createLocalOutfit, watchLocalRecovery } from '../avatar/recovery'
 import { createBossWardrobe, findStylist } from '../boss/stylist'
-import { DEBUG, PROOF } from '../config'
+import { ARENA, DEBUG, PROOF } from '../config'
 import { outfitIsEmpty } from '../game/health'
 import { scoreMatch } from '../game/scoring'
 import { createGameState, type Outcome } from '../game/state'
@@ -61,7 +61,7 @@ export function setupGameLoop() {
     })) ?? []
   }
 
-  setupUi(ui, {
+  const actions = {
     start() {
       if (!ui.canStart || !compatible) return
       if (state.current === 'FIGHTING') {
@@ -86,7 +86,16 @@ export function setupGameLoop() {
         restore('Wearable recovery stopped. Clearing your outfit override.')
       }
     },
-  })
+  }
+  setupUi(ui, actions)
+  for (const pad of engine.getEntitiesByTag(ARENA.startTag)) {
+    pointerEventsSystem.onPointerDown({
+      entity: pad,
+      opts: { button: KEY_MAP.priceTag, hoverText: 'START', maxDistance: ARENA.interactionDistance },
+    }, () => {
+      if (state.current === 'READY') actions.start()
+    })
+  }
 
   watchLocalRecovery(() => localId, () => restore('Test ended. Outfit restored.'))
   void getExplorerInformation({}).then(({ platform, agent }) => {
