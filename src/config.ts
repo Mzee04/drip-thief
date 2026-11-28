@@ -46,12 +46,22 @@ export const GAME = {
 export const ARENA = {
   startTag: 'catwalk-start',
   rackTag: 'crash-rack',
+  tutorialTag: 'catwalk-tutorial',
   interactionDistance: 6,
   center: { x: 16, y: 0.12, z: 16 },
   spawn: { x: 16, y: 0.15, z: 4 },
   fightSpawn: { x: 16, y: 0.15, z: 10 },
   safeMin: 3.4,
   safeMax: 28.6,
+}
+
+export const FX = {
+  crownHeight: 6.17,
+  trailSeconds: 0.62,
+  pulseSeconds: 0.62,
+  pulseSegments: 12,
+  celebrationSeconds: 2.5,
+  confettiCount: 18,
 }
 
 export const PALETTE = {

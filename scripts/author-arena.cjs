@@ -4,6 +4,8 @@ const { resolve } = require('node:path')
 const file = resolve(__dirname, '../assets/scene/main.composite')
 const scene = JSON.parse(readFileSync(file, 'utf8'))
 const firstArenaEntity = 600
+const generatedTag = 'catwalk-layout'
+const tutorialTag = 'catwalk-tutorial'
 const root = '0'
 const obsidian = '#100B19'
 const violet = '#8B5CF6'
@@ -26,15 +28,22 @@ function put(name, id, json) {
 }
 
 const nodes = component('inspector::Nodes')[root].json.value
+const tags = component('core-schema::Tags')
+const authored = Object.entries(tags).filter(([, entry]) => entry.json.tags.includes(generatedTag)).map(([id]) => Number(id))
+const priorLayout = new Set(authored.filter((id) => id !== 0))
+if (!priorLayout.size) {
+  // IDs from the first catwalk composite, before it recorded its own entity tag.
+  for (let id = 600; id < 708; id++) priorLayout.add(id)
+}
 for (const entry of scene.components) {
   for (const id of Object.keys(entry.data)) {
-    if (Number(id) >= firstArenaEntity || Number(id) === 512 || Number(id) === 514) delete entry.data[id]
+    if (priorLayout.has(Number(id))) delete entry.data[id]
   }
 }
 const rootNode = nodes.find(({ entity }) => entity === 0)
-nodes.splice(3, nodes.length - 3, { entity: 513, children: [] })
-rootNode.children = [513]
-component('core-schema::Tags')[root].json.tags = ['drip-thief-stylist', 'catwalk-start', 'crash-rack']
+for (const node of nodes) node.children = node.children.filter((id) => !priorLayout.has(id))
+for (let i = nodes.length - 1; i >= 0; i--) if (priorLayout.has(nodes[i].entity)) nodes.splice(i, 1)
+tags[root].json.tags = [...new Set([...tags[root].json.tags, generatedTag, tutorialTag])]
 
 const vector = ([x, y, z]) => ({ x, y, z })
 const rotationY = (degrees) => ({ x: 0, y: Math.sin(degrees * Math.PI / 360), z: 0, w: Math.cos(degrees * Math.PI / 360) })
@@ -47,10 +56,15 @@ const applyTransform = (id, position, scale = [1, 1, 1], rotation = rotationY(0)
 }
 applyTransform(513, [16, 0.57, 26], [3, 3, 3], rotationY(180))
 let nextEntity = firstArenaEntity
+const occupied = new Set(nodes.map((node) => node.entity))
+let added = 0
 
 function entity(name, position, scale, rotation) {
+  while (occupied.has(nextEntity)) nextEntity++
   const id = nextEntity++
+  added++
   put('core-schema::Name', id, { value: name })
+  put('core-schema::Tags', id, { tags: [generatedTag] })
   applyTransform(id, position, scale, rotation)
   nodes.push({ entity: id, children: [] })
   rootNode.children.push(id)
@@ -65,16 +79,17 @@ function shape(name, position, scale, tint, { glow, yaw = 0, mesh = 'box', colli
   if (glow) Object.assign(pbr, { emissiveColor: color(tint), emissiveIntensity: glow })
   put('core::Material', id, { material: { $case: 'pbr', pbr } })
   if (collider) put('core::MeshCollider', id, { mesh: { $case: mesh, [mesh]: geometry }, collisionMask: collider })
-  if (tag) put('core-schema::Tags', id, { tags: [tag] })
+  if (tag) component('core-schema::Tags')[id].json.tags.push(tag)
   return id
 }
 
-function text(name, copy, position, fontSize, tint = white) {
+function text(name, copy, position, fontSize, tint = white, tag) {
   const id = entity(name, position, undefined, rotationY(0))
   put('core::TextShape', id, {
     text: copy, fontSize, textColor: { ...color(tint), a: 1 }, outlineWidth: 0.12,
     outlineColor: { r: 0.04, g: 0.02, b: 0.07, a: 1 }
   })
+  if (tag) component('core-schema::Tags')[id].json.tags.push(tag)
 }
 
 function spotlight(name, x, z, tint) {
@@ -89,6 +104,14 @@ shape('Parcel floor', [16, 0.04, 16], [31.9, 0.08, 31.9], obsidian, { collider: 
 shape('West dodge lane', [8.5, 0.081, 16], [7.7, 0.02, 25.5], '#251C3A')
 shape('East dodge lane', [23.5, 0.081, 16], [7.7, 0.02, 25.5], '#251C3A')
 shape('Runway', [16, 0.10, 16], [6.7, 0.04, 31.4], '#38284F', { collider: 2 })
+const boundarySegments = 42
+for (let i = 0; i < boundarySegments; i++) {
+  const angle = 2 * Math.PI * i / boundarySegments
+  const x = 16 + Math.cos(angle) * 12.65
+  const z = 16 + Math.sin(angle) * 12.65
+  shape('Arena edge glow', [x, 0.149, z], [0.067, 0.021, 1.88], violet,
+    { glow: 0.75, yaw: -angle * 180 / Math.PI })
+}
 for (const x of [12.55, 19.45]) {
   shape('Runway light rail', [x, 0.131, 16], [0.085, 0.025, 31.3], violet, { glow: 1.2 })
 }
@@ -107,9 +130,18 @@ for (const x of [2.3, 29.7]) {
   }
 }
 for (const [side, x] of [['Left', 2.1], ['Right', 29.9]]) {
+  const backdropX = side === 'Left' ? 0.35 : 31.65
+  shape(side + ' catwalk backdrop', [backdropX, 1.15, 16], [0.22, 2.3, 30.8], '#251A35')
+  shape(side + ' backdrop gold trim', [backdropX, 2.3, 16], [0.24, 0.045, 30.8], gold, { glow: 0.24 })
   for (const z of [3.7, 10, 22, 28.3]) {
     shape(side + ' border pillar', [x, 2.1, z], [0.66, 4.2, 0.66], '#251936')
     shape(side + ' pillar tube', [x < 16 ? x + 0.36 : x - 0.36, 2.37, z], [0.07, 3.05, 0.18], pink, { glow: 1.6 })
+  }
+  for (const z of [12.4, 21.2]) {
+    shape(side + ' mannequin stand', [x, 0.64, z], [0.8, 0.1, 0.8], '#3D2A56', { mesh: 'cylinder' })
+    shape(side + ' mannequin torso', [x, 1.58, z], [0.48, 0.95, 0.31], '#8A768C')
+    shape(side + ' mannequin arms', [x, 1.67, z], [0.86, 0.11, 0.22], '#8A768C')
+    shape(side + ' mannequin face', [x, 2.22, z], [0.28, 0.32, 0.27], '#A48CA6', { mesh: 'cylinder' })
   }
 }
 for (const [x, z, yaw] of [[4, 16, 90], [28, 16, 90], [9, 28, 0], [23, 28, 0], [8, 3.5, 0], [24, 3.5, 0]]) {
@@ -133,10 +165,10 @@ shape('Start pad', [16, 0.125, 5.65], [2.8, 0.06, 1.7], '#067381', { glow: 0.6, 
 shape('Start pad stripe', [16, 0.169, 4.86], [2.65, 0.02, 0.08], cyan, { glow: 1 })
 text('Start pad marker', 'START', [16, 0.5, 5.08], 2.6, cyan)
 text('Title', 'DRIP THIEF', [16, 5.3, 4.8], 4.5, white)
-shape('Tutorial billboard', [9.6, 2.45, 11.4], [6.1, 2.65, 0.28], '#22182D')
-shape('Tutorial sidebar', [6.6, 2.45, 11.23], [0.09, 2.47, 0.08], violet, { glow: 1 })
-text('Runway instructions', 'THE STYLIST WANTS YOUR OUTFIT\n\nDODGE  ·  CLICK PRICE TAGS\nWASD MOVE  ·  SPACE JUMP', [9.6, 2.58, 11.24], 2.08)
-text('Desktop compatibility', 'DESKTOP 0.199.0 OR LATER', [9.6, 1.53, 11.24], 1.52, cyan)
+shape('Tutorial billboard', [9.6, 2.45, 11.4], [6.1, 2.65, 0.28], '#22182D', { tag: tutorialTag })
+shape('Tutorial sidebar', [6.6, 2.45, 11.23], [0.09, 2.47, 0.08], violet, { glow: 1, tag: tutorialTag })
+text('Runway instructions', 'THE STYLIST WANTS YOUR OUTFIT\n\nDODGE  ·  CLICK PRICE TAGS\nWASD MOVE  ·  SPACE JUMP', [9.6, 2.58, 11.24], 2.08, white, tutorialTag)
+text('Desktop compatibility', 'DESKTOP 0.199.0 OR LATER', [9.6, 1.53, 11.24], 1.52, cyan, tutorialTag)
 shape('Victory podium', [24.45, 0.235, 6.95], [2.85, 0.44, 2.85], '#452E43', { mesh: 'cylinder' })
 shape('Podium rim', [24.45, 0.45, 6.95], [2.95, 0.055, 2.95], gold, { mesh: 'cylinder', glow: 0.35 })
 
@@ -145,4 +177,4 @@ spotlight('Throne key light', 18, 24, '#FFD9EE')
 
 scene.components = scene.components.filter((entry) => Object.keys(entry.data).length)
 writeFileSync(file, JSON.stringify(scene, null, 2) + '\n')
-console.log('Arena entities added:', nextEntity - firstArenaEntity)
+console.log('Arena entities added:', added)

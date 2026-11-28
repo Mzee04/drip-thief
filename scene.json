@@ -44,6 +44,9 @@
   "worldConfiguration": {
     "name": "rgl32.dcl.eth"
   },
+  "skyboxConfig": {
+    "fixedTime": 66000
+  },
   "featureToggles": {
     "voiceChat": "enabled",
     "portableExperiences": "enabled"

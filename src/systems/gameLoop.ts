@@ -5,6 +5,7 @@ import { readLocalProfile } from '../avatar/profile'
 import { createLocalOutfit, watchLocalRecovery } from '../avatar/recovery'
 import { closestRack } from '../boss/abilities'
 import { attackText, createAttackView, createCues } from '../boss/attacks'
+import { createCatwalkEffects } from '../boss/catwalkEffects'
 import { createBossWardrobe, createStylistMotion, findStylist } from '../boss/stylist'
 import { createPriceTags, type PriceTag } from '../collectibles/priceTags'
 import { ARENA, BATTLE, DEBUG, FACE, GAME, PALETTE, PROOF } from '../config'
@@ -30,6 +31,7 @@ export function setupGameLoop() {
   const camera = createFightCamera()
   const cues = createCues()
   const attackView = createAttackView()
+  const catwalk = createCatwalkEffects()
   const priceTags = createPriceTags(grabTag)
   const seen = new Set<Attack>()
   let now = 0
@@ -80,6 +82,8 @@ export function setupGameLoop() {
       }
       const item = outfit.steal(now)
       if (!item) return
+      const player = playerPosition()
+      if (player) catwalk.theft(player, stylist.position(), now)
       if (plan.kind === 'charge') movement.knockback(mix(plan.origin, plan.endpoint, 0.28))
       cues.play('theft')
       announce('STOLEN · ' + item.name, 'DODGE TO OPEN A COUNTER', PALETTE.pink, BATTLE.counterSeconds)
@@ -118,6 +122,8 @@ export function setupGameLoop() {
         const item = outfit.returnItem(tag.item.id)
         if (item) {
           recovered++
+          const player = playerPosition()
+          if (player) catwalk.recovery(player, now)
           announce('RECOVERED · ' + item.name, 'YOUR OUTFIT INTEGRITY IS BACK UP', PALETTE.cyan, BATTLE.counterSeconds)
         }
       }
@@ -146,6 +152,7 @@ export function setupGameLoop() {
     movement.reset()
     camera.clear()
     attackView.hide()
+    catwalk.reset()
     cues.stop()
     priceTags.hide()
     combat.reset()
@@ -159,7 +166,10 @@ export function setupGameLoop() {
       stylist.emote('dab')
       cues.play('victory')
       const player = playerPosition()
-      if (player && !view.reduced) camera.start('victory', player, now)
+      if (player && !view.reduced) {
+        catwalk.celebrate(player, now)
+        camera.start('victory', player, now)
+      }
     }
     pendingResult = undefined
   }
@@ -269,6 +279,8 @@ export function setupGameLoop() {
       if (state.current === 'LOADING') updateLoading()
       if (state.current === 'READY' && pressed(KEY_MAP.confirm)) start()
       const fighting = state.current === 'FIGHTING'
+      catwalk.tick(now, stylist.position(), view.phase, fighting, outfit.match?.stolen.length ?? 0,
+        combat.stage === 'counter', view.reduced)
       camera.tick(fighting && countdownUntil !== undefined ? stylist.position() : player, now)
       stylist.tick(now, player, fighting)
       movement.tick(now)
