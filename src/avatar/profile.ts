@@ -1,13 +1,17 @@
 import { AvatarBase, AvatarEquippedData, PlayerIdentityData, Transform, engine } from '@dcl/sdk/ecs'
 import type { Appearance, OutfitSnapshot } from './outfit'
 
-export function readLocalProfile(): OutfitSnapshot | undefined {
+export function readLocalProfile(allowPractice: boolean): OutfitSnapshot | undefined {
   const player = engine.PlayerEntity
   if (!Transform.has(player)) return
   const identity = PlayerIdentityData.getOrNull(player)
   const base = AvatarBase.getOrNull(player)
   const equipped = AvatarEquippedData.getOrNull(player)
-  if (!identity?.address || !base?.bodyShapeUrn || !equipped) return
+  if (!identity?.address) return
+  if (!base?.bodyShapeUrn || !equipped) {
+    if (!allowPractice) return
+    return { playerId: identity.address, appearance: { bodyShape: base?.bodyShapeUrn ?? '' }, wearables: [] }
+  }
 
   const appearance: Appearance = {
     bodyShape: base.bodyShapeUrn,

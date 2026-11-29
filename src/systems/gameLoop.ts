@@ -1,5 +1,5 @@
 import { AvatarShape, EngineInfo, engine, pointerEventsSystem } from '@dcl/sdk/ecs'
-import { getExplorerInformation, getRealm } from '~system/Runtime'
+import { getRealm } from '~system/Runtime'
 import { createCatalog } from '../avatar/catalog'
 import { readLocalProfile } from '../avatar/profile'
 import { createLocalOutfit, watchLocalRecovery } from '../avatar/recovery'
@@ -14,7 +14,6 @@ import { getExposedTagCount, getPhase, getRoundOutcome, TOTAL_TAGS } from '../ga
 import { scoreMatch, type Result } from '../game/scoring'
 import { createGameState, type Outcome } from '../game/state'
 import { setupGameHud, type GameHud } from '../ui/hud'
-import { CLIENT_REQUIRED } from '../ui/tutorial'
 import { createFightCamera } from './camera'
 import { mix } from './collisions'
 import { KEY_MAP, pressed } from './input'
@@ -22,6 +21,7 @@ import { createMovement, moveLocalPlayer, playerPosition } from './movement'
 
 export function setupGameLoop() {
   const state = createGameState()
+  state.enter('READY')
   const boss = findStylist()
   const wardrobe = createBossWardrobe(boss)
   const stylist = createStylistMotion(boss)
@@ -43,7 +43,6 @@ export function setupGameLoop() {
   let introPlayed = false
   let announced = false
   let localId: string | undefined
-  let compatible = false
   let debugEnabled = false
   let showDebug = false
   let recovered = 0
@@ -52,9 +51,9 @@ export function setupGameLoop() {
   const noDebug: GameHud['debug'] = []
 
   const view: GameHud = {
-    mode: state.current, canStart: false, reduced: false, practice: false,
+    mode: state.current, reduced: false, practice: false,
     seconds: PROOF.matchSeconds, phase: 1, hp: TOTAL_TAGS,
-    items: noItems, stolen: noItems, tags: 0, status: 'Waiting for your avatar…', debug: noDebug,
+    items: noItems, stolen: noItems, tags: 0, status: '', debug: noDebug,
   }
 
   function announce(title: string, hint: string, color: string, duration: number) {
@@ -143,7 +142,6 @@ export function setupGameLoop() {
     if (state.current !== 'RESTORING') state.enter('RESTORING')
     view.status = status
     view.banner = undefined
-    view.canStart = false
     try { completeRestore() } catch (error) { console.error('[DRIP THIEF] Restore will retry:', error) }
   }
 
@@ -192,11 +190,10 @@ export function setupGameLoop() {
   }
 
   function start() {
-    if (!compatible || !view.canStart || state.current !== 'READY' || !outfit.overrideCleared) return
+    if (state.current !== 'READY' || !outfit.overrideCleared) return
     state.enter('LOADING')
     loadedAt = now
     view.result = undefined
-    view.canStart = false
     view.status = 'Reading your current outfit…'
     camera.clear()
     wardrobe.resetBoss()
@@ -249,25 +246,20 @@ export function setupGameLoop() {
   }
 
   watchLocalRecovery(() => localId, () => restore('Fight ended. Your original appearance has been restored.'))
-  void getExplorerInformation({}).then(({ platform, agent }) => {
-    compatible = platform === 'desktop' && agent === 'unity-explorer'
-    view.status = compatible ? '' : CLIENT_REQUIRED
-    state.enter('READY')
-  }).catch(() => { view.status = CLIENT_REQUIRED })
   if (DEBUG) void getRealm({}).then(({ realmInfo }) => {
     debugEnabled = realmInfo?.isPreview === true
   }).catch(() => {})
 
   function updateLoading() {
     if (loadedAt === undefined) return
-    const snapshot = readLocalProfile()
-    const waited = now - loadedAt
+    const waitedForOutfit = now - loadedAt >= PROOF.visibilityWaitSeconds
+    const snapshot = readLocalProfile(waitedForOutfit)
     if (!snapshot) {
-      if (waited >= PROOF.visibilityWaitSeconds) restore('Profile unavailable. Try again in a moment.')
+      if (waitedForOutfit) restore('Profile unavailable. Try again in a moment.')
       return
     }
     localId = snapshot.playerId
-    if (waited < PROOF.visibilityWaitSeconds && snapshot.wearables.some(({ visible }) => visible === undefined)) return
+    if (!waitedForOutfit && snapshot.wearables.some(({ visible }) => visible === undefined)) return
     loadedAt = undefined
     void outfit.start(snapshot, getCatalog).then((match) => { if (match) beginFight() }).catch(fail)
   }
@@ -276,8 +268,8 @@ export function setupGameLoop() {
     now += dt
     try {
       if (state.current === 'RESTORING') completeRestore()
-      if (!compatible) return
       if (now >= bannerUntil) view.banner = undefined
+      if (state.current === 'LOADING') updateLoading()
       const player = playerPosition()
       if (!player) return
       const info = EngineInfo.getOrNull(engine.RootEntity)
@@ -285,8 +277,6 @@ export function setupGameLoop() {
         announced = true
         announce('THE STYLIST', 'She takes your look. Win it back.', PALETTE.pink, BATTLE.introCardSeconds)
       }
-      view.canStart = state.current === 'READY'
-      if (state.current === 'LOADING') updateLoading()
       if (state.current === 'READY' && pressed(KEY_MAP.confirm)) start()
       const fighting = state.current === 'FIGHTING'
       catwalk.tick(now, stylist.position(), view.phase, fighting, camera.showingVictory, outfit.match?.stolen.length ?? 0,

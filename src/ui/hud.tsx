@@ -5,7 +5,7 @@ import { PALETTE, PROOF } from '../config'
 import { TOTAL_TAGS } from '../game/health'
 import type { Result } from '../game/scoring'
 import type { GameState } from '../game/state'
-import { CLIENT_REQUIRED, SCENE_ONLY } from './tutorial'
+import { CLIENT_RECOMMENDED, SCENE_ONLY } from './tutorial'
 import { timeLabel } from './results'
 import { debugPanel } from './debug'
 
@@ -27,7 +27,6 @@ const pct = (value: number) => `${value}%` as const
 
 export type GameHud = {
   mode: GameState
-  canStart: boolean
   practice: boolean
   reduced: boolean
   seconds: number
@@ -59,6 +58,7 @@ export function setupGameHud(view: GameHud, actions: { start(): void; reset(): v
   const toggleHelp = () => { helpOpen = !helpOpen }
   ReactEcsRenderer.setUiRenderer(() => {
     const inFight = view.mode === 'FIGHTING'
+    const ready = view.mode === 'READY'
     const hp = Math.max(0, view.hp)
     const won = view.result?.outcome === 'VICTORY'
     const recoveryPrompt = view.tags === 1 ? 'RECOVER 1 TAG' : 'RECOVER ' + view.tags + ' TAGS'
@@ -114,7 +114,9 @@ export function setupGameHud(view: GameHud, actions: { start(): void; reset(): v
           : <UiEntity uiTransform={{ width: '100%', flexDirection: 'column' }}>
             {label('Your outfit is your health.', 20, 26, cyan)}
             {label(SCENE_ONLY, 16, 44, ink, 'wrap')}
-            {label(CLIENT_REQUIRED, 15, 28)}
+            {label(CLIENT_RECOMMENDED, 15, 34, ink, 'wrap')}
+            {ready && action('START', actions.start, '#8C2556', 236)}
+            {ready && label('OR PRESS E ON THE START PAD', 13, 20)}
             {helpOpen && <UiEntity uiBackground={{ color: tint('#282137') }} uiTransform={{
               width: '100%', padding: 8, margin: { top: 6 }, flexDirection: 'column', alignItems: 'center',
             }}>
@@ -129,8 +131,8 @@ export function setupGameHud(view: GameHud, actions: { start(): void; reset(): v
             </UiEntity>}
           </UiEntity>}
         {view.status && label(view.status, 16, 40, ink, 'wrap')}
-        {view.canStart && action(view.result ? (won ? 'PLAY AGAIN' : 'TRY AGAIN') : 'START FIGHT', actions.start)}
-        {view.canStart && label('PRESS E OR USE THE BUTTON', 13, 20)}
+        {ready && view.result && action(won ? 'PLAY AGAIN' : 'TRY AGAIN', actions.start)}
+        {ready && view.result && label('PRESS E OR USE THE BUTTON', 13, 20)}
         {action('REDUCED EFFECTS ' + (view.reduced ? 'ON' : 'OFF'), actions.effects, '#282137')}
       </UiEntity>}
       {inFight && <UiEntity uiTransform={{ positionType: 'absolute', position: { bottom: 15, right: '4%' },
